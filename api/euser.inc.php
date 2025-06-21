@@ -1,0 +1,62 @@
+<?php
+
+declare(strict_types=1);
+
+// Sadece yetkisi olanlar bu sayfaya erişebilir. Bunun denetimi için config_auth.inc.php dosyası çağırılır.
+require_once "../includes/config_auth.inc.php";
+
+if ($_SERVER["REQUEST_METHOD"] == "POST") {
+    $id = (int) $_POST['id'];
+    $username = $_POST["username"];
+    $password = $_POST["password"];
+    $email = $_POST["email"];
+    $isadmin = (int) $_POST['isadmin'];
+    try {
+        require_once "../includes/dbh.inc.php";
+        require_once "../api/euser_model.inc.php";
+        require_once "../api/euser_contr.inc.php";
+
+        // ERROR HANDLERS
+        $errors = []; // Errors will be collected here.
+
+        if (is_username_empty($username)) {
+            $errors["empty_input"] = "Tüm alanları doldurunuz";
+        }
+        
+        if (is_username_taken($pdo, $id, $username)) {
+            $errors["taken_username"] = "Kullanıcı adı zaten mevcut.";
+        }
+
+        if ($id === 1 && $isadmin !== 1) {
+            $errors["restricted_user"] = "Bu kullanıcının yetkisi değiştirilemez.";
+        }
+
+        if (is_isadmin_incorrect($isadmin)){
+            $errors["incorrect_authority_level"] = "Geçersiz yetki seviyesi.";
+        }
+
+        if (is_email_taken($pdo, $id, $email)) {
+            $errors["taken_email"] = "E-posta adresi zaten mevcut.";
+        }
+        
+        require_once "../includes/config_session.inc.php";
+        if ($errors) { 
+            $_SESSION["errors_euser"] = $errors; 
+            header("Location: ../admin/users.php");
+            die();
+        }
+        
+        update_user($pdo, $id, $username, $password, $email, $isadmin);
+        header("Location: ../admin/users.php?euser=success");
+        
+        die();
+    } catch (PDOException $e) {
+        die("Query failed: " . $e->getMessage());
+    }
+
+} else {
+    header ("Location: ../index.php");
+    die();
+}
+
+?>

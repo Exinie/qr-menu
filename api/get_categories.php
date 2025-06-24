@@ -5,7 +5,7 @@ require_once "../includes/dbh.inc.php";
 header('Content-Type: application/json');
 
 try {
-    $query = "SELECT category_id, category_name, category_available, sort_order FROM menu_categories WHERE category_available = 1 ORDER BY sort_order ASC;";
+    $query = "SELECT category_id AS id, category_name AS name FROM menu_categories WHERE category_available = 1 ORDER BY sort_order ASC;";
     $stmt = $pdo->prepare($query);
     $stmt->execute(); 
     

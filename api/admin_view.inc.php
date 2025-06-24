@@ -20,7 +20,7 @@ function render_users_table(array $users): void {
                 <tr>
                     <td><?php echo htmlspecialchars($user['username']); ?></td>
                     <td><?php echo htmlspecialchars($user['email']); ?></td>
-                    <td><?php echo $user['isadmin'] ? 'Yönetici' : 'Personel'; ?></td>
+                    <td><?php echo htmlspecialchars($user['isadmin']) ? 'Yönetici' : 'Personel'; ?></td>
                     <td><?php echo htmlspecialchars($user['created_at']); ?></td>
                     <td>
                         <button 

@@ -23,16 +23,14 @@ if (isset($_SESSION["user_id"])) {
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>QR Menü - Giriş Yap</title>
-    <link href="../static/bootstrap-5.3.3/css/bootstrap.min.css" rel="stylesheet">
-    <script src="../static/bootstrap-5.3.3/js/bootstrap.bundle.min.js"></script>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
 </head>
 <body class="d-flex justify-content-center align-items-center vh-100 bg-dark">
     <div class="card p-4 shadow-lg" style="width: 24rem;">
         <div class="card-body">
             <h3 class="text-center mb-4">Sistem Girişi</h3>
-            <form action="../api/login.inc.php" method="post">
+            <form action="./login" method="POST">
                 <input type="hidden" name="csrf_token" value="<?php echo $_SESSION['csrf_token']; ?>">
-                <?php check_login_errors(); ?>
                 <div class="mb-3">
                     <label for="inputUsername" class="form-label">Kullanıcı Adı</label>
                     <input type="text" class="form-control" id="inputUsername" name="username" 
@@ -49,5 +47,6 @@ if (isset($_SESSION["user_id"])) {
             </form>
         </div>
     </div>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" crossorigin="anonymous"></script>
 </body>
 </html>

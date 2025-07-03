@@ -5,7 +5,7 @@ ini_set('session.use_strict_mode', 1);
 
 session_set_cookie_params([
     "lifetime" => 1800,  // 30 dakika veya 0
-    "domain" => "example.com",  
+    "domain" => ".example.com",  
     "path" => "/",
     "secure" => true,  
     "httponly" => true,  

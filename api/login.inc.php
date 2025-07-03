@@ -14,7 +14,11 @@ if ($_SERVER["REQUEST_METHOD"] !== "POST") {
 
 // CSRF TOKEN KONTROLÜ
 if (!isset($_POST["csrf_token"]) || !hash_equals($_SESSION["csrf_token"], $_POST["csrf_token"])) {
-    die("CSRF doğrulaması başarısız. Bu sayfayı kapatıp giriş sayfasına tekrar ulaşın.");
+    echo htmlspecialchars('
+    <h1 style="background-color: black; color: white; font-size: large;">CSRF doğrulaması başarısız. 3 saniye içinde tekrar giriş sayfasına yönlendirileceksiniz.</h1>
+    ');
+    header("Refresh: 3; URL=../login");
+    exit;
 }
 
 // Kullanıcı giriş bilgilerini temizle

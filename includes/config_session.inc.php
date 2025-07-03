@@ -4,15 +4,16 @@ ini_set('session.use_only_cookies', 1);
 ini_set('session.use_strict_mode', 1);
 
 session_set_cookie_params([
-    "lifetime" => 600,  
-    "domain" => "",  
+    "lifetime" => 1800,  // 30 dakika veya 0
+    "domain" => "example.com",  
     "path" => "/",
-    "secure" => false,  
+    "secure" => true,  
     "httponly" => true,  
     "samesite" => "Lax"  
 ]);
 
 session_start();
+
 
 // CSRF Token oluştur (Eğer yoksa)
 if (!isset($_SESSION["csrf_token"])) {
@@ -26,16 +27,10 @@ if (!isset($_SESSION["user_ip"])) {
 }
 
 // Session yenileme işlemleri
-if (isset($_SESSION["user_id"])) {
-    if (!isset($_SESSION["last_regeneration"]) || time() - $_SESSION["last_regeneration"] >= 600) {
-        session_regenerate_id(true);
-        $_SESSION["last_regeneration"] = time();
-    }
-} else {
-    if (!isset($_SESSION["last_regeneration"]) || time() - $_SESSION["last_regeneration"] >= 600) {
-        session_regenerate_id(true);
-        $_SESSION["last_regeneration"] = time();
-    }
+if (!isset($_SESSION["last_regeneration"]) || time() - $_SESSION["last_regeneration"] >= 600) {
+    session_regenerate_id(true);
+    $_SESSION["last_regeneration"] = time();
 }
+
 
 ?>

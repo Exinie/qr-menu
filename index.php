@@ -1,3 +1,9 @@
+<?php
+
+header("Location: ./menu");
+
+?>
+
 <!DOCTYPE html>
 <html lang="tr">
 <head>

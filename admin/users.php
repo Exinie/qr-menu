@@ -36,9 +36,6 @@ require_once "../api/euser_view.inc.php";
             </button>
             <div class="collapse navbar-collapse" id="navbarText">
                 <ul class="navbar-nav me-auto mb-2 mb-lg-0">
-                <li class="nav-item">
-                    <a class="nav-link" href="../orders">Siparişler</a>
-                </li>
                 </ul>
                 <li class="nav-item dropdown" style="color: white; list-style-type: none;">
                     <a class="nav-link" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">
@@ -47,7 +44,6 @@ require_once "../api/euser_view.inc.php";
                     </a>
                 <ul class="dropdown-menu dropdown-menu-end">
                 <li><a class="dropdown-item dropdown-logout-btn" href="../api/logout.inc.php"><i class="fa-solid fa-right-from-bracket"></i> &nbspOturumu Kapat</a></li>
-                <li><a class="dropdown-item" href="#"><i class="fa-solid fa-circle-info"></i> &nbspQR Menü Hakkında</a></li>
                 </ul>
                 </li>
             </div>
@@ -180,18 +176,18 @@ require_once "../api/euser_view.inc.php";
     </div>
 
     <script>
-    // AI ile yazıldı, kendi js bilgime göre düzgün olduğunu düşünmekteyim.
+    // Written by AI, it looks fine
     document.addEventListener('DOMContentLoaded', function () {
         var editUserModal = document.getElementById('editUserModal');
         editUserModal.addEventListener('show.bs.modal', function (event) {
             var button = event.relatedTarget;
-            // Butonun data-özelliklerinden verileri alıyoruz:
+            // Get attribute of clicked button
             var userId = button.getAttribute('data-user-id');
             var username = button.getAttribute('data-username');
             var email = button.getAttribute('data-email');
             var isAdmin = button.getAttribute('data-isadmin');
 
-            // Modal içindeki form alanlarını dolduruyoruz:
+            // Fill the form in the modal with the attributes we get
             document.getElementById('modalUserId').value = userId || "";
             document.getElementById('modalUsername').value = username || "";
             document.getElementById('modalEmail').value = email || "";
@@ -200,7 +196,7 @@ require_once "../api/euser_view.inc.php";
     });
 
 
-    // Kullanıcı silme 
+    // Delete User
     document.getElementById("deleteUserButton").addEventListener("click", function () {
     if (!confirm("Bu kullanıcıyı silmek istediğinizden emin misiniz?")) {
         return;
@@ -215,7 +211,7 @@ require_once "../api/euser_view.inc.php";
         },
         body: "id=" + encodeURIComponent(userId)
     })
-    .then(response => response.text()) // Önce düz metin olarak al
+    .then(response => response.text()) // Gelen URI de ki verileri al
     .then(text => {
         try {
             return JSON.parse(text); // Sonra JSON'a çevir

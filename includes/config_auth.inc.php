@@ -18,7 +18,7 @@ if (!isset($_SESSION["user_ip"]) || $_SESSION["user_ip"] !== $_SERVER["REMOTE_AD
     exit;
 }
 
-// Session ID'yi sadece belli aralıklarla yenile
+// Session ID'yi belirlenmiş aralıkla yenile
 if (!isset($_SESSION["last_regeneration"]) || time() - $_SESSION["last_regeneration"] > 600) {
     session_regenerate_id(true);
     $_SESSION["last_regeneration"] = time();

@@ -33,9 +33,6 @@ require_once "../includes/dbh.inc.php";
             </button>
             <div class="collapse navbar-collapse" id="navbarText">
                 <ul class="navbar-nav me-auto mb-2 mb-lg-0">
-                <li class="nav-item">
-                    <a class="nav-link" href="../orders">Siparişler</a>
-                </li>
                 </ul>
                 <li class="nav-item dropdown" style="color: white; list-style-type: none;">
                     <a class="nav-link" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">
@@ -44,7 +41,6 @@ require_once "../includes/dbh.inc.php";
                     </a>
                 <ul class="dropdown-menu dropdown-menu-end">
                 <li><a class="dropdown-item dropdown-logout-btn" href="../api/logout.inc.php"><i class="fa-solid fa-right-from-bracket"></i> &nbspOturumu Kapat</a></li>
-                <li><a class="dropdown-item" href="#"><i class="fa-solid fa-circle-info"></i> &nbspQR Menü Hakkında</a></li>
                 </ul>
                 </li>
             </div>
@@ -97,10 +93,10 @@ require_once "../includes/dbh.inc.php";
                     <h4>Kategoriyi Düzenle</h4>
                     <div id="responseMessage"></div>
                     <form action="../api/ecategory.inc.php" method="post" enctype="multipart/form-data" id="editCategoryForm">
-                    <div class="mb-3">
-                    <input hidden type="text" class="form-control" id="editcategoryId" name="editcategoryId">
-                    </div>
-                    <div class="mb-3">
+                        <div class="mb-3">
+                            <input hidden type="text" class="form-control" id="editcategoryId" name="editcategoryId">
+                        </div>
+                        <div class="mb-3">
                             <label class="form-label">Adı <span class="required">*</span></label>
                             <input type="text" class="form-control" id="editcategoryName" name="editcategoryName" required>
                         </div>
@@ -115,6 +111,12 @@ require_once "../includes/dbh.inc.php";
                                 <option value="0">Gizli</option>
                             </select>
                         </div>
+                        
+                        <div class="mb-3">
+                            <label class="form-label">Görsel</label>
+                            <input type="file" class="form-control" id="editcategoryImage" name="editcategoryImage">
+                        </div>
+
                         <button type="submit" class="btn btn-primary">Kaydet</button>
                         <button id="deleteCategoryButton" class="btn btn-danger">Sil</button>
                     </form>

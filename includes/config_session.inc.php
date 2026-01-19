@@ -4,16 +4,16 @@ ini_set('session.use_only_cookies', 1);
 ini_set('session.use_strict_mode', 1);
 
 session_set_cookie_params([
-    "lifetime" => 1800,  // 30 dakika veya 0
-    "domain" => ".example.com",  
+    "lifetime" => 1800,  // 30 dakika
     "path" => "/",
     "secure" => true,  
     "httponly" => true,  
     "samesite" => "Lax"  
 ]);
 
-session_start();
-
+if (session_status() === PHP_SESSION_NONE) {
+    session_start();
+}
 
 // CSRF Token oluştur (Eğer yoksa)
 if (!isset($_SESSION["csrf_token"])) {

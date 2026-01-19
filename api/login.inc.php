@@ -14,9 +14,37 @@ if ($_SERVER["REQUEST_METHOD"] !== "POST") {
 
 // CSRF TOKEN KONTROLÜ
 if (!isset($_POST["csrf_token"]) || !hash_equals($_SESSION["csrf_token"], $_POST["csrf_token"])) {
-    echo htmlspecialchars('
-    <h1 style="background-color: black; color: white; font-size: large;">CSRF doğrulaması başarısız. 3 saniye içinde tekrar giriş sayfasına yönlendirileceksiniz.</h1>
-    ');
+echo '
+ <div style="
+     display: flex;
+     justify-content: center;
+     align-items: center;
+     height: 100vh; /* Tüm ekranı kapla */
+     background-color: #ecf0f1; /* Arka plan hafif gri olsun ki kutu öne çıksın */
+     font-family: -apple-system, BlinkMacSystemFont, \'Segoe UI\', Roboto, Helvetica, Arial, sans-serif; /* Modern font yığını */
+     margin: 0;
+ ">
+     <div style="
+         background-color: #34495e; /* Modern mat koyu renk */
+         color: #ecf0f1; /* Kırık beyaz yazı rengi */
+         padding: 40px;
+         border-radius: 12px; /* Yuvarlatılmış köşeler (Flat tasarım standardı) */
+         box-shadow: 0 10px 25px rgba(0,0,0,0.1); /* Çok hafif, modern bir derinlik gölgesi */
+         text-align: center;
+         max-width: 450px; /* Çok geniş ekranlarda yayılmasın */
+         width: 90%;
+     ">
+         <h2 style="margin-top: 0; margin-bottom: 15px; font-weight: 600; font-size: 24px;">
+             ⚠️ Güvenlik Uyarısı
+         </h2>
+         <p style="font-size: 16px; line-height: 1.5; margin: 0; opacity: 0.9;">
+             CSRF doğrulaması başarısız oldu. Güvenliğiniz için işlem durduruldu.
+             <br><br>
+             <strong>3 saniye içinde giriş sayfasına yönlendiriliyorsunuz...</strong>
+         </p>
+     </div>
+ </div>
+ ';
     header("Refresh: 3; URL=../login");
     exit;
 }

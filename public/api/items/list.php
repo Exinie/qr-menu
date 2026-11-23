@@ -15,7 +15,7 @@ if (!isset($_GET['category_id']) || !is_numeric($_GET['category_id'])) {
 $category_id = intval($_GET['category_id']);
 
 try {
-    $query = "SELECT item_id, item_name, item_description, item_price, item_available, category_id,  item_image, item_cost, preparation_time, item_tags, stock_quantity, sort_order
+    $query = "SELECT item_id, item_name, item_description, item_price, item_available, category_id,  item_image, sort_order
               FROM menu_items WHERE category_id = :category_id ORDER BY sort_order ASC;";
 
     $stmt = $pdo->prepare($query);

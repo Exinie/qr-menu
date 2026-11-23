@@ -14,14 +14,6 @@ function is_category_id_invalid($category_id): bool {
     return !is_numeric($category_id) || intval($category_id) <= 0;
 }
 
-function is_stock_invalid($stock_quantity): bool {
-    return !is_numeric($stock_quantity) || intval($stock_quantity) < 0;
-}
-
-function is_preparation_time_invalid($preparation_time): bool {
-    return !is_numeric($preparation_time) || intval($preparation_time) < 0;
-}
-
 function is_available_invalid($available): bool {
     return !in_array($available, [0, 1, "0", "1"], true);
 }

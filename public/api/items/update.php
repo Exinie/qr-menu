@@ -22,10 +22,6 @@ $description = trim($_POST["edititemDescription"] ?? "");
 $price = $_POST["edititemPrice"] ?? "";
 $available = $_POST["edititemAvailable"] ?? "";
 $category_id = $_POST["edititemCategoryId"] ?? "";
-$cost = $_POST["edititemCost"] ?? "";
-$preparation_time = $_POST["edititemPreparationTime"] ?? "";
-$tags = trim($_POST["edititemTags"] ?? "");
-$stock_quantity = $_POST["edititemStockQuantity"] ?? "";
 $sort_order = $_POST["edititemShortOrder"] ?? "";
 
 // Hata kontrolü
@@ -47,20 +43,6 @@ if (is_too_long($name, 64)) {
 }
 if (is_too_long($description, 256)) {
     $errors[] = "Açıklama en fazla 256 karakter olabilir.";
-}
-if (is_too_long($tags, 128)) {
-    $errors[] = "Etiketler en fazla 128 karakter olabilir.";
-}
-if (is_too_long($preparation_time, 16)) {
-    $errors[] = "Hazırlanma süresi en fazla 16 karakter olabilir.";
-}
-
-if (is_stock_invalid($stock_quantity)) {
-    $errors[] = "Stok miktarı sıfırdan küçük olamaz.";
-}
-
-if (is_preparation_time_invalid($preparation_time)) {
-    $errors[] = "Hazırlanma süresi sıfırdan küçük olamaz.";
 }
 
 if (is_available_invalid($available)) {
@@ -114,10 +96,6 @@ $success = update_product(
     intval($available),
     intval($category_id),
     $image_url,
-    floatval($cost),
-    intval($preparation_time),
-    $tags,
-    intval($stock_quantity),
     intval($sort_order)
 );
 

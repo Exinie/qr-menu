@@ -44,22 +44,6 @@ require __DIR__ . "/../../src/views/admin_header.php";
                             <input type="file" class="form-control" id="itemImage" name="itemImage">
                         </div>
                         <div class="mb-3">
-                            <label class="form-label">Maliyeti</label>
-                            <input type="text" class="form-control" id="itemCost" name = "itemCost">
-                        </div>
-                        <div class="mb-3">
-                            <label class="form-label">Hazırlanma süresi (dakika)</label>
-                            <input type="text" class="form-control" id="itemPreparationTime" maxlength="16" name="itemPreparationTime">
-                        </div>
-                        <div class="mb-3">
-                            <label class="form-label">Etiketler</label>
-                            <input type="text" class="form-control" id="itemTags" maxlength="128" name="itemTags">
-                        </div>
-                        <div class="mb-3">
-                            <label class="form-label">Stok miktarı</label>
-                            <input type="number" class="form-control" id="itemStockQuantity" name="itemStockQuantity">
-                        </div>
-                        <div class="mb-3">
                             <input hidden type="text" class="form-control" id="itemShortOrder" name="itemShortOrder">
                         </div>
                         

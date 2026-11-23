@@ -66,22 +66,6 @@ require __DIR__ . "/../../src/views/admin_header.php";
                             </button>
                             <br><br>
                         <div class="mb-3">
-                            <label class="form-label">Maliyeti</label>
-                            <input type="text" class="form-control" id="edititemCost" name = "edititemCost">
-                        </div>
-                        <div class="mb-3">
-                            <label class="form-label">Hazırlanma süresi (dakika)</label>
-                            <input type="text" class="form-control" id="edititemPreparationTime" maxlength="16" name="edititemPreparationTime">
-                        </div>
-                        <div class="mb-3">
-                            <label class="form-label">Etiketler</label>
-                            <input type="text" class="form-control" id="edititemTags" maxlength="128" name="edititemTags">
-                        </div>
-                        <div class="mb-3">
-                            <label class="form-label">Stok miktarı</label>
-                            <input type="number" class="form-control" id="edititemStockQuantity" name="edititemStockQuantity">
-                        </div>
-                        <div class="mb-3">
                             <input hidden type="text" class="form-control" id="edititemShortOrder" name="edititemShortOrder">
                         </div>
                         

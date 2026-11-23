@@ -44,10 +44,6 @@
                     data-available="${p.item_available}"
                     data-category-id="${p.category_id}"
                     data-image="${p.item_image}"
-                    data-cost="${p.item_cost}"
-                    data-preparation-time="${p.preparation_time}"
-                    data-tags="${p.item_tags}"
-                    data-stock-quantity="${p.stock_quantity}"
                     data-sort-order="${p.sort_order}">
                     ${p.item_name}
                     <span style="float:right;">${p.item_price} TL</span>
@@ -77,10 +73,6 @@
         document.getElementById("edititemAvailable").value = d.available;
         categorySelect.value = d.categoryId;
         document.getElementById("editimagePreview").src = d.image;
-        document.getElementById("edititemCost").value = d.cost;
-        document.getElementById("edititemPreparationTime").value = d.preparationTime;
-        document.getElementById("edititemTags").value = d.tags;
-        document.getElementById("edititemStockQuantity").value = d.stockQuantity;
         document.getElementById("edititemShortOrder").value = d.sortOrder;
 
         clearMessage();

@@ -1,1 +1,1 @@
-<?php http_response_code(403); exit; // In case .htaccess gets nuked.
+<?php http_response_code(403); readfile(__DIR__ . "/../errors/403.html"); exit; // In case .htaccess gets nuked.

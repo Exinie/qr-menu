@@ -48,8 +48,6 @@ if (isset($_SESSION["user_id"])) {
         </div>
     </div>
 
-    <p class="text-light position-fixed bottom-0 end-0 m-3">1.0</p>
-
     <script src="../static/vendor/bootstrap/js/bootstrap.bundle.min.js"></script>
 </body>
 </html>

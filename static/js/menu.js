@@ -16,6 +16,14 @@ function decodeHTMLEntities(text) {
     return textArea.value;
 }
 
+function escapeHTML(text) {
+    const div = document.createElement('div');
+    div.textContent = text ?? "";
+    return div.innerHTML.replace(/"/g, "&quot;");
+}
+
+const safeName = (name) => escapeHTML(decodeHTMLEntities(name));
+
 function getInitials(name) {
     if (!name) return '??';
     const cleanName = name.replace(/\s*\([^)]*\)/g, '').trim();
@@ -46,8 +54,8 @@ function getCategories() {
                 col.className = 'col-6 col-md-4 col-lg-3';
 
                 const imageHtml = category.image_url
-                    ? `<img src="${category.image_url}" alt="${decodeHTMLEntities(category.name)}">`
-                    : `<div class="image-placeholder text-brand">${getInitials(category.name)}</div>`;
+                    ? `<img src="${escapeHTML(category.image_url)}" alt="${safeName(category.name)}">`
+                    : `<div class="image-placeholder text-brand">${escapeHTML(getInitials(decodeHTMLEntities(category.name)))}</div>`;
 
                 col.innerHTML = `
                     <div class="card h-100 shadow-sm text-decoration-none card-hover" style="cursor: pointer;">
@@ -55,7 +63,7 @@ function getCategories() {
                             ${imageHtml}
                         </div>
                         <div class="card-body text-center d-flex flex-column">
-                            <h5 class="card-title text-brand fw-bold mt-auto">${decodeHTMLEntities(category.name)}</h5>
+                            <h5 class="card-title text-brand fw-bold mt-auto">${safeName(category.name)}</h5>
                         </div>
                     </div>
                 `;
@@ -87,8 +95,8 @@ function renderItems(itemsData) {
         col.className = 'col-6 col-md-4 col-lg-3';
 
         const imageHtml = item.image_url 
-            ? `<img src="${item.image_url}" alt="${decodeHTMLEntities(item.name)}">`
-            : `<div class="image-placeholder text-brand">${getInitials(item.name)}</div>`;
+            ? `<img src="${escapeHTML(item.image_url)}" alt="${safeName(item.name)}">`
+            : `<div class="image-placeholder text-brand">${escapeHTML(getInitials(decodeHTMLEntities(item.name)))}</div>`;
 
         col.innerHTML = `
             <div class="card h-100 shadow-sm">
@@ -96,7 +104,7 @@ function renderItems(itemsData) {
                     ${imageHtml}
                 </div>
                 <div class="card-body d-flex flex-column">
-                    <h5 class="card-title fw-bold">${decodeHTMLEntities(item.name)}</h5>
+                    <h5 class="card-title fw-bold">${safeName(item.name)}</h5>
                     <p class="card-text text-brand fw-bold fs-5 mt-auto text-end">${parseFloat(item.price).toFixed(2)} TL</p>
                 </div>
             </div>
@@ -139,7 +147,7 @@ function getItems(id, name) {
         })
         .catch(error => {
             console.error('Ürünler alınırken hata:', error);
-            itemsListDiv.innerHTML = `<div class="col-12"><div class="alert alert-info text-center">${error.message}</div></div>`;
+            itemsListDiv.innerHTML = `<div class="col-12"><div class="alert alert-info text-center">${escapeHTML(error.message)}</div></div>`;
         });
 }
 

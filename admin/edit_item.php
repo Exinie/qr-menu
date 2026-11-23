@@ -1,78 +1,10 @@
 <?php
 
-// Sadece yetkisi olanlar bu sayfaya erişebilir. Bunun denetimi için config_auth.inc.php dosyası çağırılır.
 require_once __DIR__ . "/../includes/config_auth.inc.php";
-
-require_once __DIR__ . "/../includes/view.php";
-require_once __DIR__ . "/../includes/dbh.inc.php";
-
+$active_tab = 'menu';
+$page_script = 'edit_item.js';
+require __DIR__ . "/../includes/partials/admin_header.php";
 ?>
-
-<!DOCTYPE html>
-<html lang="tr">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>QR Menü - Yönetim Paneli</title>
-    <link href="../static/vendor/bootstrap/css/bootstrap.min.css" rel="stylesheet">
-    <link href="../static/vendor/fontawesome/css/fontawesome.min.css" rel="stylesheet" />
-    <link href="../static/vendor/fontawesome/css/solid.min.css" rel="stylesheet"/>
-    <link rel="stylesheet" href="../static/css/admin.css">
-    <script src="../static/vendor/bootstrap/js/bootstrap.bundle.min.js"></script>
-    <script src="../static/js/edititems.js"></script>
-</head>
-<body style="background-color: #e9ecef">
-    <nav class="navbar navbar-expand-lg navbar-dark bg-dark">
-        <div class="container-fluid">
-            <a class="navbar-brand" href="#">&nbsp;QR Menü&nbsp - &nbspYönetim Paneli</a>
-            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarText" aria-controls="navbarText" aria-expanded="false" aria-label="Toggle navigation">
-                <span class="navbar-toggler-icon"></span>
-            </button>
-            <div class="collapse navbar-collapse" id="navbarText">
-                <ul class="navbar-nav me-auto mb-2 mb-lg-0">
-                </ul>
-                <li class="nav-item dropdown" style="color: white; list-style-type: none;">
-                    <a class="nav-link" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">
-                    <?php output_username(); ?>
-                    <i class="fa-solid fa-user"></i>
-                    </a>
-                <ul class="dropdown-menu dropdown-menu-end">
-                <li><a class="dropdown-item dropdown-logout-btn" href="../api/auth/logout.php"><i class="fa-solid fa-right-from-bracket"></i> &nbspOturumu Kapat</a></li>
-                </ul>
-                </li>
-            </div>
-        </div>
-    </nav>
-    <br>
-
-    <!-- Option tabs -->    
-    <div class="container">
-
-    <ul class="nav nav-underline">
-            <li class="nav-item">
-                <a class="nav-link" href="./">Ana Sayfa</a>
-            </li>
-            <li class="nav-item dropdown">
-                <a class="nav-link dropdown-toggle active" aria-current="page" data-bs-toggle="dropdown" href="#" role="button" aria-expanded="false">Menü</a>
-                <ul class="dropdown-menu">
-                <li><a class="dropdown-item" href="./additem.php"><i class="fa-solid fa-plus"></i> &nbspÜrün Ekle</a></li>
-                <li><hr class="dropdown-divider"></li>
-                <li><a class="dropdown-item" href="./addcategory.php"><i class="fa-solid fa-plus"></i> &nbspKategori Ekle</a></li>
-                <li><hr class="dropdown-divider"></li>
-                <li><a class="dropdown-item" href="./edititems.php"><i class="fa-solid fa-pen-to-square"></i> &nbspÜrünleri Düzenle</a></li>
-                <li><hr class="dropdown-divider"></li>
-                <li><a class="dropdown-item" href="./editcategories.php"><i class="fa-solid fa-pen-to-square"></i> &nbspKategorileri Düzenle</a></li>
-                <li><hr class="dropdown-divider"></li>
-                <li><a class="dropdown-item" href="./edititemsorder.php"><i class="fa-solid fa-arrow-down-wide-short"></i> &nbspÜrünlerin Sırasını Ayarla</a></li>
-                <li><hr class="dropdown-divider"></li>
-                <li><a class="dropdown-item" href="./editcategoriesorder.php"><i class="fa-solid fa-arrow-down-wide-short"></i> &nbspKategorilerin Sırasını Ayarla</a></li>
-                </ul>
-            </li>
-            <li class="nav-item">
-                <a class="nav-link" href="./users.php">Kullanıcılar</a>
-            </li>
-        </ul>
-        <br>
         
         <!-- List categories, products etc --->
         <div class="container">
@@ -180,5 +112,5 @@ require_once __DIR__ . "/../includes/dbh.inc.php";
             </div>
             </div>
         </div>
-</body>
-</html>
+
+<?php require __DIR__ . "/../includes/partials/admin_footer.php"; ?>

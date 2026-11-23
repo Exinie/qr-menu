@@ -17,9 +17,9 @@ require_once __DIR__ . "/../includes/dbh.inc.php";
     <link href="../static/vendor/bootstrap/css/bootstrap.min.css" rel="stylesheet">
     <link href="../static/vendor/fontawesome/css/fontawesome.min.css" rel="stylesheet" />
     <link href="../static/vendor/fontawesome/css/solid.min.css" rel="stylesheet"/>
-    <link rel="stylesheet" href="../static/admin/admin.css">
+    <link rel="stylesheet" href="../static/css/admin.css">
     <script src="../static/vendor/bootstrap/js/bootstrap.bundle.min.js"></script>
-    <script src="../static/admin/edititemsorder.js"></script>
+    <script src="../static/js/edititemsorder.js"></script>
 </head>
 <body style="background-color: #e9ecef">
     <nav class="navbar navbar-expand-lg navbar-dark bg-dark">

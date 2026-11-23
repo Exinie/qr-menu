@@ -5,6 +5,7 @@ declare(strict_types=1);
 require_once __DIR__ . "/../../includes/config_session.inc.php";  
 require_once __DIR__ . "/../../includes/dbh.inc.php";
 require_once __DIR__ . "/../../includes/models/user.php";
+require_once __DIR__ . "/../../includes/models/login_attempt.php";
 
 if ($_SERVER["REQUEST_METHOD"] !== "POST") {
     header("Location: /");
@@ -25,6 +26,15 @@ $password = $_POST["password"] ?? '';
 
 // ERROR HANDLERS
 $errors = [];
+$ip_address = $_SERVER["REMOTE_ADDR"];
+
+purge_old_login_attempts($pdo);
+
+if (is_login_blocked($pdo, $ip_address)) {
+    $_SESSION["errors_login"] = ["login_error" => "Çok fazla başarısız giriş denemesi. Lütfen " . LOGIN_WINDOW_MINUTES . " dakika sonra tekrar deneyin."];
+    header("Location: /login");
+    exit();
+}
 
 if (empty($username) || empty($password)) {
     $errors["login_error"] = "Kullanıcı adı veya şifre hatalı.";
@@ -36,35 +46,16 @@ if (empty($username) || empty($password)) {
     }
 }
 
-// Brute-force koruması
-$ip_address = $_SERVER["REMOTE_ADDR"];
-$login_attempts_key = "login_attempts_{$ip_address}";
-
-if (!isset($_SESSION[$login_attempts_key])) {
-    $_SESSION[$login_attempts_key] = ["count" => 0, "last_attempt" => time()];
-}
-
-$_SESSION[$login_attempts_key]["count"]++;
-
-if ($_SESSION[$login_attempts_key]["count"] > 5) { 
-    $wait_time = 300;
-    if (time() - $_SESSION[$login_attempts_key]["last_attempt"] < $wait_time) {
-        $errors["login_error"] = "Çok fazla başarısız giriş denemesi. Lütfen birkaç dakika bekleyin.";
-    } else {
-        $_SESSION[$login_attempts_key]["count"] = 1;
-        $_SESSION[$login_attempts_key]["last_attempt"] = time();
-    }
-}
-
 // Eğer hata varsa, oturuma kaydet ve geri yönlendir
 if ($errors) {
+    record_failed_login($pdo, $ip_address, $username);
     $_SESSION["errors_login"] = $errors;
     header("Location: /login");
     exit();
 }
 
 // Giriş başarılı, brute-force sayaçlarını sıfırla
-unset($_SESSION[$login_attempts_key]);
+clear_login_attempts($pdo, $ip_address);
 
 // Session Fixation saldırısını önleme
 session_regenerate_id(true);

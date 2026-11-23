@@ -29,6 +29,7 @@ if (isset($_SESSION["user_id"])) {
     <div class="card p-4 shadow-lg" style="width: 24rem;">
         <div class="card-body">
             <h3 class="text-center mb-4">Sistem Girişi</h3>
+            <?php check_login_errors(); ?>
             <form action="../api/auth/login.php" method="POST">
                 <input type="hidden" name="csrf_token" value="<?php echo htmlspecialchars($_SESSION['csrf_token']); ?>">
                 <div class="mb-3">

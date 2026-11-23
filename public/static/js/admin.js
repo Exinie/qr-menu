@@ -86,7 +86,7 @@ function renderCategoryOptions(select, categories, placeholder = null) {
 }
 
 function renderSortableList(container, rows) {
-    container.innerHTML = `<ul class="list-group">` + rows.map(row => `
+    container.innerHTML = `<ul class="list-group sortable-list">` + rows.map(row => `
         <li class="list-group-item d-flex justify-content-between align-items-center" data-id="${row.id}">
             ${row.html}
             <div>

@@ -24,7 +24,7 @@
             }
             renderSortableList(container, products.map(p => ({
                 id: p.item_id,
-                html: `${p.item_name} <span>${p.item_price} TL</span>`,
+                html: `${p.item_name} <span class="ms-auto me-3">${p.item_price} TL</span>`,
             })));
         } catch (error) {
             container.innerHTML = `<div class="alert alert-danger" role="alert">Ürünler yüklenirken hata oluştu.</div>`;

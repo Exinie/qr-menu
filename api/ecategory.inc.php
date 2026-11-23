@@ -4,8 +4,8 @@ declare(strict_types=1);
 
 require_once "../includes/config_auth.inc.php";
 require_once "../includes/dbh.inc.php";
-require_once "../api/ecategory_model.inc.php";
-require_once "../api/ecategory_contr.inc.php";
+require_once "../includes/models/category.php";
+require_once "../includes/validation.php";
 
 header("Content-Type: application/json");
 
@@ -22,10 +22,10 @@ $available = $_POST["editcategoryAvailable"] ?? "";
 
 // Hata kontrolü
 $errors = [];
-if (is_product_name_empty($name)) {
+if (is_name_empty($name)) {
     $errors[] = "Kategori adı boş olamaz.";
 }
-if (is_product_available_invalid($available)) {
+if (is_available_invalid($available)) {
     $errors[] = "Görünürlüğü geçerli olmalıdır.";
 }
 if (!empty($errors)) {

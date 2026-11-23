@@ -5,8 +5,8 @@ declare(strict_types=1);
 // Gerekli dosyaları dahil edelim
 require_once "../includes/config_auth.inc.php";
 require_once "../includes/dbh.inc.php";
-require_once "../api/eitem_model.inc.php";
-require_once "../api/eitem_contr.inc.php";
+require_once "../includes/models/item.php";
+require_once "../includes/validation.php";
 
 header("Content-Type: application/json");
 
@@ -31,27 +31,27 @@ $sort_order = $_POST["edititemShortOrder"] ?? "";
 // Hata kontrolü
 $errors = [];
 
-if (is_product_name_empty($name)) {
+if (is_name_empty($name)) {
     $errors[] = "Ürün adı boş olamaz.";
 }
 
-if (is_product_price_invalid($price)) {
+if (is_price_invalid($price)) {
     $errors[] = "Fiyat geçerli bir sayı olmalıdır.";
 }
 
-if (is_product_category_invalid($category_id)) {
+if (is_category_id_invalid($category_id)) {
     $errors[] = "Kategori geçerli bir ID olmalıdır.";
 }
 
-if (is_product_stock_invalid($stock_quantity)) {
+if (is_stock_invalid($stock_quantity)) {
     $errors[] = "Stok miktarı sıfırdan küçük olamaz.";
 }
 
-if (is_product_preparation_time_invalid($preparation_time)) {
+if (is_preparation_time_invalid($preparation_time)) {
     $errors[] = "Hazırlanma süresi sıfırdan küçük olamaz.";
 }
 
-if (is_product_available_invalid($available)) {
+if (is_available_invalid($available)) {
     $errors[] = "Menüde olup olmadığı geçerli olmalıdır.";
 }
 

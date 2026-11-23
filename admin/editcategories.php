@@ -1,10 +1,10 @@
 <?php
 
 // Sadece yetkisi olanlar bu sayfaya erişebilir. Bunun denetimi için config_auth.inc.php dosyası çağırılır.
-require_once "../includes/config_auth.inc.php";
+require_once __DIR__ . "/../includes/config_auth.inc.php";
 
-require_once "../api/login_view.inc.php";
-require_once "../includes/dbh.inc.php";
+require_once __DIR__ . "/../includes/view.php";
+require_once __DIR__ . "/../includes/dbh.inc.php";
 
 ?>
 

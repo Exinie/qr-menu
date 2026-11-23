@@ -4,8 +4,7 @@ declare(strict_types=1);
 
 require_once "../includes/config_session.inc.php";  
 require_once "../includes/dbh.inc.php";
-require_once "../api/login_model.inc.php";
-require_once "../api/login_contr.inc.php";
+require_once "../includes/models/user.php";
 
 if ($_SERVER["REQUEST_METHOD"] !== "POST") {
     header("Location: ../index.php");

@@ -4,8 +4,7 @@ declare(strict_types=1);
 
 require_once "../includes/config_auth.inc.php";
 require_once "../includes/dbh.inc.php";
-require_once "../api/ecategorysort_model.inc.php";
-require_once "../api/ecategorysort_contr.inc.php";
+require_once "../includes/models/category.php";
 
 header("Content-Type: application/json");
 

@@ -13,8 +13,8 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
     $isadmin = (int) $_POST['isadmin'];
     try {
         require_once "../includes/dbh.inc.php";
-        require_once "../api/euser_model.inc.php";
-        require_once "../api/euser_contr.inc.php";
+        require_once "../includes/models/user.php";
+        require_once "../includes/validation.php";
 
         // ERROR HANDLERS
         $errors = []; // Errors will be collected here.
@@ -23,7 +23,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
             $errors["empty_input"] = "Tüm alanları doldurunuz";
         }
         
-        if (is_username_taken($pdo, $id, $username)) {
+        if (is_username_taken($pdo, $username, $id)) {
             $errors["taken_username"] = "Kullanıcı adı zaten mevcut.";
         }
 
@@ -35,7 +35,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
             $errors["incorrect_authority_level"] = "Geçersiz yetki seviyesi.";
         }
 
-        if (is_email_taken($pdo, $id, $email)) {
+        if (is_email_taken($pdo, $email, $id)) {
             $errors["taken_email"] = "E-posta adresi zaten mevcut.";
         }
         

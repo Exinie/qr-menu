@@ -1,7 +1,7 @@
 <?php
 
-require_once "../includes/config_session.inc.php";
-require_once "../api/login_view.inc.php";
+require_once __DIR__ . "/../includes/config_session.inc.php";
+require_once __DIR__ . "/../includes/view.php";
 
 if (isset($_SESSION["user_id"])) {
     session_regenerate_id(true);

@@ -13,8 +13,8 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
 
     try {
         require_once "../includes/dbh.inc.php";
-        require_once "../api/cuser_model.inc.php";
-        require_once "../api/cuser_contr.inc.php";
+        require_once "../includes/models/user.php";
+        require_once "../includes/validation.php";
 
         // ERROR HANDLERS
         $errors = []; // Errors will be collected here.

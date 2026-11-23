@@ -1,129 +1,48 @@
-document.addEventListener("DOMContentLoaded", function () {
-    const categorySelectInput = document.getElementById("selectedCategoryId");
-    const responseMessage = document.getElementById("responseMessage");
-
-    // Kategorileri yükle
-    fetch("../api/categories/list.php")
-        .then(response => {
-            if (!response.ok) {
-                throw new Error(`HTTP Hatası: ${response.status}`);
-            }
-            return response.json();
-        })
-        .then(data => {
-            if (data.error) {
-                categorySelectInput.innerHTML = `<p class="text-danger">${data.error}</p>`;
-                return;
-            }
-
-            if (!Array.isArray(data) || data.length === 0) {
-                categorySelectInput.innerHTML = `<p class="text-warning">Henüz kategori bulunmamaktadır.</p>`;
-                return;
-            }
-
-            let html = `<option selected>Bir kategori seçin</option>`;
-            data.forEach(category => {
-                html += `
-                    <option value="${category.category_id}">${category.category_name}</option>
-                `;
-            });
-            html += `</div>`;
-
-            categorySelectInput.innerHTML = html;
-        })
-        .catch(error => {
-            console.error("Kategorileri yüklerken hata oluştu:", error);
-            responseMessage.innerHTML = `<p class="text-danger" role="alert">Kategoriler yüklenirken hata oluştu.</div>`;
-        });
-});
-
-document.addEventListener("DOMContentLoaded", function () {
+(function () {
     const categorySelect = document.getElementById("selectedCategoryId");
-    const productContainer = document.getElementById("productContainer");
+    const container = document.getElementById("productContainer");
     const saveButton = document.getElementById("saveSortOrderBtn");
 
-    categorySelect.addEventListener("change", function () {
-        const categoryId = categorySelect.value;
+    enableSorting(container);
 
+    fetchCategories()
+        .then(categories => renderCategoryOptions(categorySelect, categories, "Bir kategori seçin"))
+        .catch(error => showError(`Kategoriler yüklenirken hata oluştu: ${error.message}`));
+
+    categorySelect.addEventListener("change", async () => {
+        const categoryId = categorySelect.value;
         if (!categoryId) {
-            console.warn("Geçersiz kategori ID:", categoryId);
+            container.replaceChildren();
             return;
         }
 
-        fetch(`../api/items/list.php?category_id=${encodeURIComponent(categoryId)}`)
-            .then(response => response.json())
-            .then(data => {
-                if (!Array.isArray(data) || data.length === 0) {
-                    productContainer.innerHTML = `<div class="alert alert-warning" role="alert">Bu kategoride ürün bulunmamaktadır.</div>`;
-                    return;
-                }
-
-                let html = `<ul class="list-group">`;
-                data.forEach(product => {
-                    html += `
-                        <li class="list-group-item d-flex justify-content-between align-items-center sortable-item" data-item-id="${product.item_id}" data-sort-order="${product.sort_order}">
-                            ${product.item_name} <span>${product.item_price} TL</span>
-                            <div>
-                                <button class="btn btn-sm btn-outline-primary move-up"><i class="fa-solid fa-up-long"></i></button>
-                                <button class="btn btn-sm btn-outline-secondary move-down"><i class="fa-solid fa-down-long"></i></button>
-                            </div>
-                        </li>`;
-                });
-                html += `</ul>`;
-                productContainer.innerHTML = html;
-
-                setupSortButtons();
-            })
-            .catch(error => {
-                console.error("Ürünleri yüklerken hata oluştu:", error);
-                productContainer.innerHTML = `<div class="alert alert-danger" role="alert">Ürünler yüklenirken hata oluştu.</div>`;
-            });
+        try {
+            const products = await api(`/api/items/list.php?category_id=${encodeURIComponent(categoryId)}`);
+            if (products.length === 0) {
+                container.innerHTML = `<div class="alert alert-warning" role="alert">Bu kategoride ürün bulunmamaktadır.</div>`;
+                return;
+            }
+            renderSortableList(container, products.map(p => ({
+                id: p.item_id,
+                html: `${p.item_name} <span>${p.item_price} TL</span>`,
+            })));
+        } catch (error) {
+            container.innerHTML = `<div class="alert alert-danger" role="alert">Ürünler yüklenirken hata oluştu.</div>`;
+        }
     });
 
-    function setupSortButtons() {
-        document.querySelectorAll(".move-up").forEach(button => {
-            button.addEventListener("click", function () {
-                const item = this.closest("li");
-                if (item.previousElementSibling) {
-                    item.parentNode.insertBefore(item, item.previousElementSibling);
-                }
-            });
-        });
+    saveButton.addEventListener("click", async () => {
+        const items = getSortOrder(container).map(row => ({ item_id: row.id, sort_order: row.sort_order }));
+        if (items.length === 0) {
+            showError("Önce bir kategori seçin.");
+            return;
+        }
 
-        document.querySelectorAll(".move-down").forEach(button => {
-            button.addEventListener("click", function () {
-                const item = this.closest("li");
-                if (item.nextElementSibling) {
-                    item.parentNode.insertBefore(item.nextElementSibling, item);
-                }
-            });
-        });
-    }
-
-    document.getElementById("saveSortOrderBtn").addEventListener("click", function () {
-        const responseMessage = document.getElementById("responseMessage");
-        let items = [];
-        document.querySelectorAll(".sortable-item").forEach((el, index) => {
-            items.push({
-                item_id: el.dataset.itemId,
-                sort_order: index + 1
-            });
-        });
-
-        fetch("../api/items/sort.php", {
-            method: "POST",
-            headers: {
-                "Content-Type": "application/json"
-            },
-            body: JSON.stringify({ items })
-        })
-        .then(response => response.json())
-        .then(data => {
-            console.log(data);
-            responseMessage.innerHTML = `<div class="alert alert-success" role="alert">Güncelleme başarılı</div>`;
-            window.scrollTo({ top: 0, behavior: 'smooth' });
-        })
-        .catch(error => console.error("Hata:", error));
+        try {
+            await postJSON("/api/items/sort.php", { items });
+            showSuccess("Sıralama kaydedildi.");
+        } catch (error) {
+            showError(error.message);
+        }
     });
-});
-
+})();

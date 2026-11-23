@@ -17,8 +17,9 @@ $tab_class = fn(string $tab): string => $active_tab === $tab ? ' active" aria-cu
     <link href="/static/vendor/fontawesome/css/solid.min.css" rel="stylesheet">
     <link href="/static/css/admin.css" rel="stylesheet">
     <script src="/static/vendor/bootstrap/js/bootstrap.bundle.min.js"></script>
+    <script src="/static/js/admin.js" defer></script>
 <?php if (!empty($page_script)): ?>
-    <script src="/static/js/<?= htmlspecialchars($page_script, ENT_QUOTES, 'UTF-8') ?>"></script>
+    <script src="/static/js/<?= htmlspecialchars($page_script, ENT_QUOTES, 'UTF-8') ?>" defer></script>
 <?php endif; ?>
 </head>
 <body style="background-color: #e9ecef">

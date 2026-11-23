@@ -4,6 +4,7 @@ require_once __DIR__ . "/../includes/config_auth.inc.php";
 require_once __DIR__ . "/../includes/dbh.inc.php";
 require_once __DIR__ . "/../includes/models/user.php";
 $active_tab = 'users';
+$page_script = 'users.js';
 require __DIR__ . "/../includes/partials/admin_header.php";
 ?>
 
@@ -104,62 +105,5 @@ require __DIR__ . "/../includes/partials/admin_header.php";
         </div>
     </div>
 
-    <script>
-    // Written by AI, it looks fine
-    document.addEventListener('DOMContentLoaded', function () {
-        var editUserModal = document.getElementById('editUserModal');
-        editUserModal.addEventListener('show.bs.modal', function (event) {
-            var button = event.relatedTarget;
-            // Get attribute of clicked button
-            var userId = button.getAttribute('data-user-id');
-            var username = button.getAttribute('data-username');
-            var email = button.getAttribute('data-email');
-            var isAdmin = button.getAttribute('data-isadmin');
-
-            // Fill the form in the modal with the attributes we get
-            document.getElementById('modalUserId').value = userId || "";
-            document.getElementById('modalUsername').value = username || "";
-            document.getElementById('modalEmail').value = email || "";
-            document.getElementById('modalIsAdmin').value = isAdmin !== null ? isAdmin : "0";
-        });
-    });
-
-
-    // Delete User
-    document.getElementById("deleteUserButton").addEventListener("click", function () {
-    if (!confirm("Bu kullanıcıyı silmek istediğinizden emin misiniz?")) {
-        return;
-    }
-
-    let userId = document.getElementById("modalUserId").value;
-
-    fetch("../api/users/delete.php", {
-        method: "POST",
-        headers: {
-            "Content-Type": "application/x-www-form-urlencoded"
-        },
-        body: "id=" + encodeURIComponent(userId)
-    })
-    .then(response => response.text()) // Gelen URI de ki verileri al
-    .then(text => {
-        try {
-            return JSON.parse(text); // Sonra JSON'a çevir
-        } catch (error) {
-            throw new Error("Sunucudan geçersiz JSON yanıtı alındı: " + text);
-        }
-    })
-    .then(data => {
-        if (data.success) {
-            alert("Kullanıcı başarıyla silindi!");
-            window.location.reload(); // Sayfayı yenile
-        } else {
-            alert("Silme işlemi başarısız: " + data.error);
-        }
-    })
-    .catch(error => {
-            alert("Bir hata oluştu: " + error.message);
-        });
-    });
-    </script>
 
 <?php require __DIR__ . "/../includes/partials/admin_footer.php"; ?>

@@ -10,6 +10,7 @@ require __DIR__ . "/../includes/partials/admin_header.php";
         <div class="container">
             <h2>Kategorileri Düzenle</h2>
             <br>
+            <div id="responseMessage"></div>
             
             <div class="row">
                 <div class="col"> <!-- Category list --->
@@ -20,7 +21,6 @@ require __DIR__ . "/../includes/partials/admin_header.php";
                 <div class="col"> <!-- Edit product form --->
                     <div id="categoryEditForm" class="card p-3" style="display: none;">
                     <h4>Kategoriyi Düzenle</h4>
-                    <div id="responseMessage"></div>
                     <form action="../api/categories/update.php" method="post" enctype="multipart/form-data" id="editCategoryForm">
                         <div class="mb-3">
                             <input hidden type="text" class="form-control" id="editcategoryId" name="editcategoryId">
@@ -47,7 +47,7 @@ require __DIR__ . "/../includes/partials/admin_header.php";
                         </div>
 
                         <button type="submit" class="btn btn-primary">Kaydet</button>
-                        <button id="deleteCategoryButton" class="btn btn-danger">Sil</button>
+                        <button type="button" id="deleteCategoryButton" class="btn btn-danger">Sil</button>
                     </form>
                     </div>
                 </div>

@@ -11,7 +11,7 @@ function reloadProducts() {
                 return;
             }
 
-            fetch(`../api/admin_get_items_by_category.php?category_id=${encodeURIComponent(categoryId)}`)
+            fetch(`../api/items/list.php?category_id=${encodeURIComponent(categoryId)}`)
                 .then(response => {
                     if (!response.ok) {
                         throw new Error(`HTTP Hatası: ${response.status}`);
@@ -67,7 +67,7 @@ document.addEventListener("DOMContentLoaded", function () {
     const categoryContainer = document.getElementById("categoryContainer");
 
     // Kategorileri yükle
-    fetch("../api/admin_get_categories.php")
+    fetch("../api/categories/list.php")
         .then(response => {
             if (!response.ok) {
                 throw new Error(`HTTP Hatası: ${response.status}`);
@@ -124,7 +124,7 @@ document.addEventListener("DOMContentLoaded", function () {
                     return;
                 }
 
-                fetch(`../api/admin_get_items_by_category.php?category_id=${encodeURIComponent(categoryId)}`)
+                fetch(`../api/items/list.php?category_id=${encodeURIComponent(categoryId)}`)
                     .then(response => {
                         if (!response.ok) {
                             throw new Error(`HTTP Hatası: ${response.status}`);
@@ -227,7 +227,7 @@ document.addEventListener("DOMContentLoaded", function () {
     const responseMessage = document.getElementById("responseMessage");
 
     function fetchCategories(retryCount = 3, delay = 1000) {
-        fetch("../api/admin_get_categories.php")
+        fetch("../api/categories/list.php")
             .then(response => {
                 if (!response.ok) {
                     throw new Error(`HTTP Hatası: ${response.status}`);
@@ -293,7 +293,7 @@ document.addEventListener("DOMContentLoaded", function () {
         }
 
         // API'ye veriyi gönder
-        fetch("../api/eitem.inc.php", {
+        fetch("../api/items/update.php", {
             method: "POST",
             body: formData,
         })
@@ -330,7 +330,7 @@ document.addEventListener("DOMContentLoaded", function () {
 
             const itemId = document.getElementById("edititemtId").value;
 
-            fetch("../api/ditem.inc.php", {
+            fetch("../api/items/delete.php", {
                 method: "POST",
                 headers: {
                     "Content-Type": "application/x-www-form-urlencoded",

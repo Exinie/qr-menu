@@ -2,7 +2,7 @@ document.addEventListener("DOMContentLoaded", function () {
     const categoryContainer = document.getElementById("categoryContainer");
 
     // Kategorileri yükle
-    fetch("../api/admin_get_categories.php")
+    fetch("../api/categories/list.php")
         .then(response => response.json())
         .then(data => {
             if (!Array.isArray(data) || data.length === 0) {
@@ -73,7 +73,7 @@ document.addEventListener("DOMContentLoaded", function () {
 
         console.log("Gönderilecek JSON:", JSON.stringify({ categories })); // Debug log
 
-        fetch("../api/ecategorysort.inc.php", {
+        fetch("../api/categories/sort.php", {
             method: "POST",
             headers: {
                 "Content-Type": "application/json"

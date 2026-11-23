@@ -4,7 +4,7 @@ document.addEventListener("DOMContentLoaded", function () {
     const responseMessage = document.getElementById("responseMessage");
 
     // Kategorileri yükle
-    fetch("../api/admin_get_categories.php")
+    fetch("../api/categories/list.php")
         .then(response => {
             if (!response.ok) {
                 throw new Error(`HTTP Hatası: ${response.status}`);
@@ -59,7 +59,7 @@ document.addEventListener("DOMContentLoaded", function () {
         }
 
         // API'ye veriyi gönder
-        fetch("../api/citem.inc.php", {
+        fetch("../api/items/create.php", {
             method: "POST",
             body: formData,
         })

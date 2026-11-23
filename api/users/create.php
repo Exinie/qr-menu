@@ -3,7 +3,7 @@
 declare(strict_types=1);
 
 // Sadece yetkisi olanlar bu sayfaya erişebilir. Bunun denetimi için config_auth.inc.php dosyası çağırılır.
-require_once "../includes/config_auth.inc.php";
+require_once __DIR__ . "/../../includes/config_auth.inc.php";
 
 if ($_SERVER["REQUEST_METHOD"] == "POST") {
     $username = $_POST["username"];
@@ -12,9 +12,9 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
     $isadmin = (int) $_POST['isadmin'];
 
     try {
-        require_once "../includes/dbh.inc.php";
-        require_once "../includes/models/user.php";
-        require_once "../includes/validation.php";
+        require_once __DIR__ . "/../../includes/dbh.inc.php";
+        require_once __DIR__ . "/../../includes/models/user.php";
+        require_once __DIR__ . "/../../includes/validation.php";
 
         // ERROR HANDLERS
         $errors = []; // Errors will be collected here.
@@ -37,15 +37,15 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
             $errors["taken_email"] = "E-posta adresi zaten mevcut.";
         }
 
-        require_once "../includes/config_session.inc.php";
+        require_once __DIR__ . "/../../includes/config_session.inc.php";
         if ($errors) { 
             $_SESSION["errors_cuser"] = $errors;
-            header("Location: ../admin/users.php");
+            header("Location: /admin/users.php");
             die();
         }
 
         create_user($pdo, $username, $password, $email, $isadmin);
-        header("Location: ../admin/users.php?cuser=success");
+        header("Location: /admin/users.php?cuser=success");
 
         die();
 
@@ -55,7 +55,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
     }
 
 } else {
-    header ("Location: ../index.php");
+    header ("Location: /");
     die();
 }
 

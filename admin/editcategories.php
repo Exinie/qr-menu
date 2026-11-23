@@ -37,7 +37,7 @@ require_once __DIR__ . "/../includes/dbh.inc.php";
                     <i class="fa-solid fa-user"></i>
                     </a>
                 <ul class="dropdown-menu dropdown-menu-end">
-                <li><a class="dropdown-item dropdown-logout-btn" href="../api/logout.inc.php"><i class="fa-solid fa-right-from-bracket"></i> &nbspOturumu Kapat</a></li>
+                <li><a class="dropdown-item dropdown-logout-btn" href="../api/auth/logout.php"><i class="fa-solid fa-right-from-bracket"></i> &nbspOturumu Kapat</a></li>
                 </ul>
                 </li>
             </div>
@@ -89,7 +89,7 @@ require_once __DIR__ . "/../includes/dbh.inc.php";
                     <div id="categoryEditForm" class="card p-3" style="display: none;">
                     <h4>Kategoriyi Düzenle</h4>
                     <div id="responseMessage"></div>
-                    <form action="../api/ecategory.inc.php" method="post" enctype="multipart/form-data" id="editCategoryForm">
+                    <form action="../api/categories/update.php" method="post" enctype="multipart/form-data" id="editCategoryForm">
                         <div class="mb-3">
                             <input hidden type="text" class="form-control" id="editcategoryId" name="editcategoryId">
                         </div>

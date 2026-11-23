@@ -31,7 +31,7 @@ function getInitials(name) {
 }
 
 function getCategories() {
-    fetch(`${apiBaseUrl}/get_categories.php?t=${new Date().getTime()}`)
+    fetch(`${apiBaseUrl}/menu/categories.php?t=${new Date().getTime()}`)
         .then(response => {
             if (!response.ok) {
                 throw new Error(`HTTP hatası! Durum: ${response.status}`);
@@ -123,7 +123,7 @@ function getItems(id, name) {
         </div>
     `;
     
-    fetch(`${apiBaseUrl}/get_items_by_category.php?category_id=${id}&t=${new Date().getTime()}`)
+    fetch(`${apiBaseUrl}/menu/items.php?category_id=${id}&t=${new Date().getTime()}`)
         .then(response => {
             if (!response.ok) {
                 if(response.status === 404){

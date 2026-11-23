@@ -2,12 +2,12 @@
 
 declare(strict_types=1);
 
-require_once "../includes/config_session.inc.php";  
-require_once "../includes/dbh.inc.php";
-require_once "../includes/models/user.php";
+require_once __DIR__ . "/../../includes/config_session.inc.php";  
+require_once __DIR__ . "/../../includes/dbh.inc.php";
+require_once __DIR__ . "/../../includes/models/user.php";
 
 if ($_SERVER["REQUEST_METHOD"] !== "POST") {
-    header("Location: ../index.php");
+    header("Location: /");
     exit();
 }
 
@@ -44,7 +44,7 @@ echo '
      </div>
  </div>
  ';
-    header("Refresh: 3; URL=../login");
+    header("Refresh: 3; URL=/login");
     exit;
 }
 
@@ -88,7 +88,7 @@ if ($_SESSION[$login_attempts_key]["count"] > 5) {
 // Eğer hata varsa, oturuma kaydet ve geri yönlendir
 if ($errors) {
     $_SESSION["errors_login"] = $errors;
-    header("Location: ../login");
+    header("Location: /login");
     exit();
 }
 
@@ -107,7 +107,7 @@ $_SESSION["last_regeneration"] = time();
 // CSRF token güncelle (Güvenlik için yeni bir CSRF token oluştur)
 $_SESSION["csrf_token"] = bin2hex(random_bytes(32));
 
-header("Location: " . ($_SESSION["isadmin"] ? "../admin" : "../orders"));
+header("Location: " . ($_SESSION["isadmin"] ? "/admin" : "/orders"));
 exit();
 
 ?>

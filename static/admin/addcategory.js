@@ -18,7 +18,7 @@ document.addEventListener("DOMContentLoaded", function () {
         }
 
         // API'ye veriyi gönder
-        fetch("../api/ccategory.inc.php", {
+        fetch("../api/categories/create.php", {
             method: "POST",
             body: formData,
         })

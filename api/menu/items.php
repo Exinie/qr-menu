@@ -1,5 +1,5 @@
 <?php
-require_once "../includes/dbh.inc.php";
+require_once __DIR__ . "/../../includes/dbh.inc.php";
 
 header('Content-Type: application/json');
 
@@ -32,7 +32,7 @@ try {
     // 4. Cache-Busting için foreach döngüsü (Kategorilerdekiyle aynı mantık)
     foreach ($items as &$item) {
         if (!empty($item['image_url'])) {
-            $imagePathOnServer = __DIR__ . '/..' . $item['image_url'];
+            $imagePathOnServer = __DIR__ . '/../..' . $item['image_url'];
 
             if (file_exists($imagePathOnServer)) {
                 $version = filemtime($imagePathOnServer);

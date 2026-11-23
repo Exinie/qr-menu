@@ -37,7 +37,7 @@ require_once __DIR__ . "/../includes/dbh.inc.php";
                     <i class="fa-solid fa-user"></i>
                     </a>
                 <ul class="dropdown-menu dropdown-menu-end">
-                <li><a class="dropdown-item dropdown-logout-btn" href="../api/logout.inc.php"><i class="fa-solid fa-right-from-bracket"></i> &nbspOturumu Kapat</a></li>
+                <li><a class="dropdown-item dropdown-logout-btn" href="../api/auth/logout.php"><i class="fa-solid fa-right-from-bracket"></i> &nbspOturumu Kapat</a></li>
                 </ul>
                 </li>
             </div>

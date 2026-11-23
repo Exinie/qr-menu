@@ -3,7 +3,7 @@ document.addEventListener("DOMContentLoaded", function () {
     const responseMessage = document.getElementById("responseMessage");
 
     // Kategorileri yükle
-    fetch("../api/admin_get_categories.php")
+    fetch("../api/categories/list.php")
         .then(response => {
             if (!response.ok) {
                 throw new Error(`HTTP Hatası: ${response.status}`);
@@ -50,7 +50,7 @@ document.addEventListener("DOMContentLoaded", function () {
             return;
         }
 
-        fetch(`../api/admin_get_items_by_category.php?category_id=${encodeURIComponent(categoryId)}`)
+        fetch(`../api/items/list.php?category_id=${encodeURIComponent(categoryId)}`)
             .then(response => response.json())
             .then(data => {
                 if (!Array.isArray(data) || data.length === 0) {
@@ -110,7 +110,7 @@ document.addEventListener("DOMContentLoaded", function () {
             });
         });
 
-        fetch("../api/eitemsort.inc.php", {
+        fetch("../api/items/sort.php", {
             method: "POST",
             headers: {
                 "Content-Type": "application/json"

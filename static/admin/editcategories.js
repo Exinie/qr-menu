@@ -4,7 +4,7 @@ function loadCategories() {
     let retryCount = 0;
     const maxRetries = 3;
 
-    fetch("../api/admin_get_categories.php")
+    fetch("../api/categories/list.php")
         .then(response => {
             if (!response.ok) {
                 throw new Error(`HTTP Hatası: ${response.status}`);
@@ -102,7 +102,7 @@ document.addEventListener("DOMContentLoaded", function () {
         }
 
         // API'ye veriyi gönder
-        fetch("../api/ecategory.inc.php", {
+        fetch("../api/categories/update.php", {
             method: "POST",
             body: formData,
         })
@@ -138,7 +138,7 @@ document.addEventListener("DOMContentLoaded", function () {
 
             const categoryId = document.getElementById("editcategoryId").value;
 
-            fetch("../api/dcategory.inc.php", {
+            fetch("../api/categories/delete.php", {
                 method: "POST",
                 headers: {
                     "Content-Type": "application/x-www-form-urlencoded",

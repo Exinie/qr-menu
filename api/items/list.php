@@ -1,8 +1,8 @@
 <?php
 
 // Yetki kontrolü
-require_once "../includes/config_auth.inc.php";
-require_once "../includes/dbh.inc.php";
+require_once __DIR__ . "/../../includes/config_auth.inc.php";
+require_once __DIR__ . "/../../includes/dbh.inc.php";
 
 header('Content-Type: application/json');
 

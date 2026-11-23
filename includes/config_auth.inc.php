@@ -14,7 +14,7 @@ if (!isset($_SESSION["user_ip"]) || $_SESSION["user_ip"] !== $_SERVER["REMOTE_AD
     !isset($_SESSION["user_agent"]) || $_SESSION["user_agent"] !== $_SERVER["HTTP_USER_AGENT"]) {
     session_unset();
     session_destroy();
-    header("Location: ../login");
+    header("Location: /login");
     exit;
 }
 

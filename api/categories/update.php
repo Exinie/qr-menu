@@ -2,10 +2,10 @@
 
 declare(strict_types=1);
 
-require_once "../includes/config_auth.inc.php";
-require_once "../includes/dbh.inc.php";
-require_once "../includes/models/category.php";
-require_once "../includes/validation.php";
+require_once __DIR__ . "/../../includes/config_auth.inc.php";
+require_once __DIR__ . "/../../includes/dbh.inc.php";
+require_once __DIR__ . "/../../includes/models/category.php";
+require_once __DIR__ . "/../../includes/validation.php";
 
 header("Content-Type: application/json");
 
@@ -36,7 +36,7 @@ if (!empty($errors)) {
 // --- GÖRSEL YÜKLEME MANTIĞI (ÜRÜNLERDEN KOPYALANDI VE UYARLANDI) ---
 
 // Ortam bağımsız dosya ve URL ayarları
-$upload_dir = __DIR__ . '/../uploads/';
+$upload_dir = __DIR__ . '/../../uploads/';
 $upload_url_base = '/uploads/';
 $image_url = null;
 

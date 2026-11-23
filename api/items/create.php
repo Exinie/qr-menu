@@ -3,10 +3,10 @@
 declare(strict_types=1);
 
 // Gerekli dosyaları dahil edelim
-require_once "../includes/config_auth.inc.php";
-require_once "../includes/dbh.inc.php";
-require_once "../includes/models/item.php";
-require_once "../includes/validation.php";
+require_once __DIR__ . "/../../includes/config_auth.inc.php";
+require_once __DIR__ . "/../../includes/dbh.inc.php";
+require_once __DIR__ . "/../../includes/models/item.php";
+require_once __DIR__ . "/../../includes/validation.php";
 
 header("Content-Type: application/json");
 
@@ -16,17 +16,17 @@ if ($_SERVER["REQUEST_METHOD"] !== "POST") {
 }
 
 // Form verilerini al
-$item_id = isset($_POST["edititemtId"]) ? intval($_POST["edititemtId"]) : 0;
-$name = trim($_POST["edititemName"] ?? "");
-$description = trim($_POST["edititemDescription"] ?? "");
-$price = $_POST["edititemPrice"] ?? "";
-$available = $_POST["edititemAvailable"] ?? "";
-$category_id = $_POST["edititemCategoryId"] ?? "";
-$cost = $_POST["edititemCost"] ?? "";
-$preparation_time = $_POST["edititemPreparationTime"] ?? "";
-$tags = trim($_POST["edititemTags"] ?? "");
-$stock_quantity = $_POST["edititemStockQuantity"] ?? "";
-$sort_order = $_POST["edititemShortOrder"] ?? "";
+$item_id = isset($_POST["itemtId"]) ? intval($_POST["itemtId"]) : 0;
+$name = trim($_POST["itemName"] ?? "");
+$description = trim($_POST["itemDescription"] ?? "");
+$price = $_POST["itemPrice"] ?? "";
+$available = $_POST["itemAvailable"] ?? "";
+$category_id = $_POST["itemCategoryId"] ?? "";
+$cost = $_POST["itemCost"] ?? "";
+$preparation_time = $_POST["itemPreparationTime"] ?? "";
+$tags = trim($_POST["itemTags"] ?? "");
+$stock_quantity = $_POST["itemStockQuantity"] ?? "";
+$sort_order = $_POST["itemShortOrder"] ?? "";
 
 // Hata kontrolü
 $errors = [];
@@ -43,17 +43,17 @@ if (is_category_id_invalid($category_id)) {
     $errors[] = "Kategori geçerli bir ID olmalıdır.";
 }
 
-if (is_stock_invalid($stock_quantity)) {
+/* if (is_stock_invalid($stock_quantity)) {
     $errors[] = "Stok miktarı sıfırdan küçük olamaz.";
-}
+} /*
 
-if (is_preparation_time_invalid($preparation_time)) {
+/* if (is_preparation_time_invalid($preparation_time)) {
     $errors[] = "Hazırlanma süresi sıfırdan küçük olamaz.";
-}
+} /*
 
 if (is_available_invalid($available)) {
     $errors[] = "Menüde olup olmadığı geçerli olmalıdır.";
-}
+} */
 
 if (!empty($errors)) {
     echo json_encode(["error" => $errors]);
@@ -61,17 +61,16 @@ if (!empty($errors)) {
 }
 
 // Ortam bağımsız dosya ve URL ayarları
-$upload_dir = __DIR__ . '/../uploads/';
+$upload_dir = __DIR__ . '/../../uploads/';
 $upload_url_base = '/uploads/';
-$image_url = null;
+$image_name = uniqid("img_", true) . ".webp";
+
+$image_path = $upload_dir . $image_name;
+$image_url = $upload_url_base . $image_name;
 
 // Resim yükleme işlemi
-if (isset($_FILES["edititemImage"]) && $_FILES["edititemImage"]["error"] === UPLOAD_ERR_OK) {
-    $image_name = uniqid("img_", true) . ".webp";
-    $image_path = $upload_dir . $image_name;
-    $image_url = $upload_url_base . $image_name;
-
-    $image = $_FILES["edititemImage"];
+if (isset($_FILES["itemImage"]) && $_FILES["itemImage"]["error"] === UPLOAD_ERR_OK) {
+    $image = $_FILES["itemImage"];
     $image_temp = imagecreatefromstring(file_get_contents($image["tmp_name"]));
     
     if ($image_temp) {
@@ -85,17 +84,18 @@ if (isset($_FILES["edititemImage"]) && $_FILES["edititemImage"]["error"] === UPL
         echo json_encode(["error" => "Resim işlenirken hata oluştu."]);
         exit;
     }
+} else {
+    $image_url = null; // Resim yüklenmediyse null kalır
 }
 
-// Eski resmi koruma
-if (!$image_url) {
-    $old_product = get_product_by_id($pdo, $item_id); // Bu satır senin zaten tanımlı fonksiyonun
+
+/* if (!$image_url) {
+    $old_product = get_product_by_id($pdo, $item_id);
     $image_url = $old_product["item_image"] ?? null;
-}
+} */
 
-$success = update_product(
+$success = add_product(
     $pdo,
-    $item_id,
     $name,
     $description,
     floatval($price),
@@ -110,7 +110,7 @@ $success = update_product(
 );
 
 if ($success) {
-    echo json_encode(["success" => "Ürün başarıyla güncellendi.", "image_url" => $image_url]);
+    echo json_encode(["success" => "Ürün başarıyla eklendi.", "image_url" => $image_url]);
 } else {
     echo json_encode(["error" => "Ürün güncellenirken bir hata oluştu."]);
 }

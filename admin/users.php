@@ -37,7 +37,7 @@ require_once __DIR__ . "/../includes/view.php";
                     <i class="fa-solid fa-user"></i>
                     </a>
                 <ul class="dropdown-menu dropdown-menu-end">
-                <li><a class="dropdown-item dropdown-logout-btn" href="../api/logout.inc.php"><i class="fa-solid fa-right-from-bracket"></i> &nbspOturumu Kapat</a></li>
+                <li><a class="dropdown-item dropdown-logout-btn" href="../api/auth/logout.php"><i class="fa-solid fa-right-from-bracket"></i> &nbspOturumu Kapat</a></li>
                 </ul>
                 </li>
             </div>
@@ -91,7 +91,7 @@ require_once __DIR__ . "/../includes/view.php";
                 <h1 class="modal-title fs-5" id="createUserModal">Yeni Kullanıcı Oluştur</h1>
                 <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
                 </div>
-                <form action="../api/cuser.inc.php" method="post" >
+                <form action="../api/users/create.php" method="post" >
                 <div class="modal-body">
                     <!-- Form alanları -->
                     
@@ -127,7 +127,7 @@ require_once __DIR__ . "/../includes/view.php";
         <div class="modal fade" id="editUserModal" tabindex="-1" aria-labelledby="editUserModalLabel" aria-hidden="true">
         <div class="modal-dialog">
             <div class="modal-content">
-            <form id="editUserForm" method="post" action="../api/euser.inc.php">
+            <form id="editUserForm" method="post" action="../api/users/update.php">
                 <div class="modal-header">
                 <h5 class="modal-title" id="editUserModalLabel">Kullanıcı Düzenle</h5>
                 <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Kapat"></button>
@@ -198,7 +198,7 @@ require_once __DIR__ . "/../includes/view.php";
 
     let userId = document.getElementById("modalUserId").value;
 
-    fetch("../api/duser.inc.php", {
+    fetch("../api/users/delete.php", {
         method: "POST",
         headers: {
             "Content-Type": "application/x-www-form-urlencoded"

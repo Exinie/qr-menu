@@ -1,5 +1,5 @@
 <?php
-require_once "../includes/dbh.inc.php";
+require_once __DIR__ . "/../../includes/dbh.inc.php";
 
 header('Content-Type: application/json');
 
@@ -17,7 +17,7 @@ try {
             // --- DEĞİŞİKLİK BURADA ---
             // Sunucudaki dosya yolunu, veritabanından gelen değere göre doğru bir şekilde oluşturuyoruz.
             // Örnek: .../api/../uploads/dosya.webp  ->  .../uploads/dosya.webp yoluna karşılık gelir.
-            $imagePathOnServer = __DIR__ . '/..' . $category['image_url'];
+            $imagePathOnServer = __DIR__ . '/../..' . $category['image_url'];
 
             if (file_exists($imagePathOnServer)) {
                 $version = filemtime($imagePathOnServer);

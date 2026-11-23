@@ -18,14 +18,11 @@ require_once "../api/euser_view.inc.php";
 <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>QR Menü - Yönetim Paneli</title>
-    <link href="../static/bootstrap-5.3.3/css/bootstrap.min.css" rel="stylesheet">
-    <link href="../static/fontawesome-free-6.7.2/css/all.css" rel="stylesheet">
-    <link href="../static/fontawesome-free-6.7.2/css/all.css" rel="stylesheet"/>
-    <link href="../static/fontawesome-free-6.7.2/css/fontawesome.css" rel="stylesheet" />
-    <link href="../static/fontawesome-free-6.7.2/css/brands.css" rel="stylesheet"/>
-    <link href="../static/fontawesome-free-6.7.2/css/solid.css" rel="stylesheet"/>
+    <link href="../static/vendor/bootstrap/css/bootstrap.min.css" rel="stylesheet">
+    <link href="../static/vendor/fontawesome/css/fontawesome.min.css" rel="stylesheet" />
+    <link href="../static/vendor/fontawesome/css/solid.min.css" rel="stylesheet"/>
     <link rel="stylesheet" href="../static/admin/admin.css">
-    <script src="../static/bootstrap-5.3.3/js/bootstrap.bundle.min.js"></script>
+    <script src="../static/vendor/bootstrap/js/bootstrap.bundle.min.js"></script>
 </head>
 <body style="background-color: #e9ecef">
     <nav class="navbar navbar-expand-lg navbar-dark bg-dark">

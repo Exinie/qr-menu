@@ -42,6 +42,18 @@ if (is_price_invalid($price)) {
 if (is_category_id_invalid($category_id)) {
     $errors[] = "Kategori geçerli bir ID olmalıdır.";
 }
+if (is_too_long($name, 64)) {
+    $errors[] = "Ürün adı en fazla 64 karakter olabilir.";
+}
+if (is_too_long($description, 256)) {
+    $errors[] = "Açıklama en fazla 256 karakter olabilir.";
+}
+if (is_too_long($tags, 128)) {
+    $errors[] = "Etiketler en fazla 128 karakter olabilir.";
+}
+if (is_too_long($preparation_time, 16)) {
+    $errors[] = "Hazırlanma süresi en fazla 16 karakter olabilir.";
+}
 
 if (is_stock_invalid($stock_quantity)) {
     $errors[] = "Stok miktarı sıfırdan küçük olamaz.";

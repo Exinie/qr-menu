@@ -34,7 +34,7 @@ if (isset($_SESSION["user_id"])) {
                 <div class="mb-3">
                     <label for="inputUsername" class="form-label">Kullanıcı Adı</label>
                     <input type="text" class="form-control" id="inputUsername" name="username" 
-                           required autocomplete="off" maxlength="50" pattern="^[a-zA-Z0-9_]+$">
+                           required autocomplete="off" maxlength="25" pattern="^[a-zA-Z0-9_]+$">
                     <div class="form-text">Yönetici veya personel kullanıcı adınızı giriniz</div>
                 </div>
                 <div class="mb-3">

@@ -16,15 +16,15 @@ require __DIR__ . "/../includes/partials/admin_header.php";
                         </div>
                         <div class="mb-3">
                             <label class="form-label">Adı <span class="required">*</span></label>
-                            <input type="text" class="form-control" id="itemName" name="itemName" required>
+                            <input type="text" class="form-control" id="itemName" maxlength="64" name="itemName" required>
                         </div>
                         <div class="mb-3">
                             <label class="form-label">Açıklaması</label>
-                            <textarea class="form-control" id="itemDescription" name="itemDescription"></textarea>
+                            <textarea class="form-control" id="itemDescription" maxlength="256" name="itemDescription"></textarea>
                         </div>
                         <div class="mb-3">
                             <label class="form-label">Fiyatı <span class="required">*</span></label>
-                            <input type="number" class="form-control" id="itemPrice" name="itemPrice" required>
+                            <input type="number" class="form-control" id="itemPrice" step="0.01" min="0" name="itemPrice" required>
                         </div>
                         <div class="mb-3">
                             <label class="form-label">Menü görünürlüğü</label>
@@ -49,11 +49,11 @@ require __DIR__ . "/../includes/partials/admin_header.php";
                         </div>
                         <div class="mb-3">
                             <label class="form-label">Hazırlanma süresi (dakika)</label>
-                            <input type="text" class="form-control" id="itemPreparationTime" name="itemPreparationTime">
+                            <input type="text" class="form-control" id="itemPreparationTime" maxlength="16" name="itemPreparationTime">
                         </div>
                         <div class="mb-3">
                             <label class="form-label">Etiketler</label>
-                            <input type="text" class="form-control" id="itemTags" name="itemTags">
+                            <input type="text" class="form-control" id="itemTags" maxlength="128" name="itemTags">
                         </div>
                         <div class="mb-3">
                             <label class="form-label">Stok miktarı</label>

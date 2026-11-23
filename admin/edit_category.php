@@ -27,11 +27,11 @@ require __DIR__ . "/../includes/partials/admin_header.php";
                         </div>
                         <div class="mb-3">
                             <label class="form-label">Adı <span class="required">*</span></label>
-                            <input type="text" class="form-control" id="editcategoryName" name="editcategoryName" required>
+                            <input type="text" class="form-control" id="editcategoryName" maxlength="64" name="editcategoryName" required>
                         </div>
                         <div class="mb-3">
                             <label class="form-label">Açıklaması</label>
-                            <textarea class="form-control" id="editcategoryDescription" name="editcategoryDescription"></textarea>
+                            <textarea class="form-control" id="editcategoryDescription" maxlength="256" name="editcategoryDescription"></textarea>
                         </div>
                         <div class="mb-3">
                             <label class="form-label">Menü görünürlüğü</label>

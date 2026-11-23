@@ -33,7 +33,7 @@ require __DIR__ . "/../includes/partials/admin_header.php";
                     
                         <div class="mb-3">
                             <label for="inputUsername" class="form-label">Kullanıcı adı</label>
-                            <input type="text" class="form-control" id="inputUsername" aria-describedby="usernameHelp" name="username">
+                            <input type="text" class="form-control" id="inputUsername" maxlength="25" aria-describedby="usernameHelp" name="username">
                         </div>
                         <div class="mb-3">
                             <label for="inputPassword" class="form-label">Şifre</label>
@@ -41,7 +41,7 @@ require __DIR__ . "/../includes/partials/admin_header.php";
                         </div>
                         <div class="mb-3">
                             <label for="inputEmail" class="form-label">E-posta</label>
-                            <input type="text" class="form-control" id="inputEmail" name="email">
+                            <input type="text" class="form-control" id="inputEmail" maxlength="32" name="email">
                         </div>
                         <div class="mb-3">
                         <label for="inputIsAdmin" class="form-label">Yetkisi</label>
@@ -73,11 +73,11 @@ require __DIR__ . "/../includes/partials/admin_header.php";
                 <input type="hidden" name="id" id="modalUserId">
                 <div class="mb-3">
                     <label for="modalUsername" class="form-label">Kullanıcı Adı</label>
-                    <input type="text" class="form-control" id="modalUsername" name="username">
+                    <input type="text" class="form-control" id="modalUsername" maxlength="25" name="username">
                 </div>
                 <div class="mb-3">
                     <label for="modalEmail" class="form-label">Email</label>
-                    <input type="email" class="form-control" id="modalEmail" name="email">
+                    <input type="email" class="form-control" id="modalEmail" maxlength="32" name="email">
                 </div>
                 <div class="mb-3">
                     <label for="modalPassword" class="form-label">Şifre</label>

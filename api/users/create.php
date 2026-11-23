@@ -28,6 +28,12 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
         if (is_username_taken($pdo, $username)) {
             $errors["taken_username"] = "Kullanıcı adı zaten mevcut.";
         }
+        if (is_too_long($username, 25)) {
+            $errors["long_username"] = "Kullanıcı adı en fazla 25 karakter olabilir.";
+        }
+        if (is_too_long($email, 32)) {
+            $errors["long_email"] = "E-posta adresi en fazla 32 karakter olabilir.";
+        }
 
         if (is_isadmin_incorrect($isadmin)){
             $errors["incorrect_authority_level"] = "Yetki seviyesi geçersiz.";

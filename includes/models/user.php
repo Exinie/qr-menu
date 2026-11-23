@@ -50,6 +50,10 @@ function is_username_taken(object $pdo, string $username, int $exclude_id = 0): 
 }
 
 function is_email_taken(object $pdo, string $email, int $exclude_id = 0): bool {
+    if ($email === '') {
+        return false;
+    }
+
     $query = "SELECT id FROM users WHERE email = :email AND id != :id";
     $stmt = $pdo->prepare($query);
     $stmt->bindValue(":email", $email, PDO::PARAM_STR);
@@ -67,7 +71,7 @@ function create_user(object $pdo, string $username, string $password, string $em
 
     $stmt->bindValue(":username", $username, PDO::PARAM_STR);
     $stmt->bindValue(":password", $hashedPassword, PDO::PARAM_STR);
-    $stmt->bindValue(":email", $email, PDO::PARAM_STR);
+    bind_email($stmt, $email);
     $stmt->bindValue(":isadmin", $isadmin, PDO::PARAM_INT);
     $stmt->execute();
 }
@@ -86,8 +90,16 @@ function update_user(object $pdo, int $id, string $username, ?string $password, 
 
     $stmt->bindValue(":id", $id, PDO::PARAM_INT);
     $stmt->bindValue(":username", $username, PDO::PARAM_STR);
-    $stmt->bindValue(":email", $email, PDO::PARAM_STR);
+    bind_email($stmt, $email);
     $stmt->bindValue(":isadmin", $isadmin, PDO::PARAM_INT);
 
     $stmt->execute();
+}
+
+function bind_email(PDOStatement $stmt, string $email): void {
+    if ($email === '') {
+        $stmt->bindValue(":email", null, PDO::PARAM_NULL);
+    } else {
+        $stmt->bindValue(":email", $email, PDO::PARAM_STR);
+    }
 }

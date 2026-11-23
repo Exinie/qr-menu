@@ -41,3 +41,7 @@ function is_isadmin_incorrect($isadmin): bool {
 function is_email_invalid(string $email): bool {
     return !filter_var($email, FILTER_VALIDATE_EMAIL);
 }
+
+function is_too_long(string $value, int $max): bool {
+    return mb_strlen($value) > $max;
+}

@@ -26,7 +26,7 @@ try {
 
     // XSS koruması için tüm çıktıyı temizliyoruz
     array_walk_recursive($products, function (&$value) {
-        $value = htmlspecialchars($value, ENT_QUOTES, 'UTF-8');
+        $value = htmlspecialchars((string) $value, ENT_QUOTES, 'UTF-8');
     });
 
     echo json_encode($products, JSON_UNESCAPED_UNICODE);

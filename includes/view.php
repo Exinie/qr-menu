@@ -62,7 +62,7 @@ function render_users_table(array $users): void {
             <?php foreach ($users as $user): ?>
                 <tr>
                     <td><?php echo htmlspecialchars($user['username']); ?></td>
-                    <td><?php echo htmlspecialchars($user['email']); ?></td>
+                    <td><?php echo htmlspecialchars($user['email'] ?? ''); ?></td>
                     <td><?php echo htmlspecialchars($user['isadmin']) ? 'Yönetici' : 'Personel'; ?></td>
                     <td><?php echo htmlspecialchars($user['created_at']); ?></td>
                     <td>
@@ -73,7 +73,7 @@ function render_users_table(array $users): void {
                             data-bs-target="#editUserModal"
                             data-user-id="<?php echo htmlspecialchars($user['id']); ?>"
                             data-username="<?php echo htmlspecialchars($user['username']); ?>"
-                            data-email="<?php echo htmlspecialchars($user['email']); ?>"
+                            data-email="<?php echo htmlspecialchars($user['email'] ?? ''); ?>"
                             data-isadmin="<?php echo htmlspecialchars($user['isadmin'])?>"
                         >
                         <i class="fa fa-pencil"></i>

@@ -13,11 +13,11 @@ require __DIR__ . "/../includes/partials/admin_header.php";
                     <form action="../api/categories/create.php" method="post" enctype="multipart/form-data" id="addCategoryForm">
                         <div class="mb-3">
                             <label class="form-label">Adı <span class="required">*</span></label>
-                            <input type="text" class="form-control" id="categoryName" name="categoryName" required>
+                            <input type="text" class="form-control" id="categoryName" maxlength="64" name="categoryName" required>
                         </div>
                         <div class="mb-3">
                             <label class="form-label">Açıklaması</label>
-                            <textarea class="form-control" id="categoryDescription" name="categoryDescription"></textarea>
+                            <textarea class="form-control" id="categoryDescription" maxlength="256" name="categoryDescription"></textarea>
                         </div>
                         <div class="mb-3">
                             <label class="form-label">Menü görünürlüğü</label>

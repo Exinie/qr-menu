@@ -26,6 +26,12 @@ $errors = [];
 if (is_name_empty($name)) {
     $errors[] = "Kategori adı boş olamaz.";
 }
+if (is_too_long($name, 64)) {
+    $errors[] = "Kategori adı en fazla 64 karakter olabilir.";
+}
+if (is_too_long($description, 256)) {
+    $errors[] = "Açıklama en fazla 256 karakter olabilir.";
+}
 
 
 if (is_available_invalid($available)) {

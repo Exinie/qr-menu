@@ -15,7 +15,7 @@ try {
 
     // XSS koruması ekleyerek veriyi güvenli hale getiriyoruz
     array_walk_recursive($categories, function (&$value) {
-        $value = htmlspecialchars($value, ENT_QUOTES, 'UTF-8');
+        $value = htmlspecialchars((string) $value, ENT_QUOTES, 'UTF-8');
     });
 
     echo json_encode($categories, JSON_UNESCAPED_UNICODE);

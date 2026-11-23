@@ -7,3 +7,4 @@ ErrorDocument 500 /errors/500.html
 RewriteEngine On
 
 RewriteRule ^includes(/|$) - [F,L]
+RewriteRule (^|/)\.(?!well-known(/|$)) - [F,L]

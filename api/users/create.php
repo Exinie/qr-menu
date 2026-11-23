@@ -6,10 +6,10 @@ declare(strict_types=1);
 require_once __DIR__ . "/../../includes/config_auth.inc.php";
 
 if ($_SERVER["REQUEST_METHOD"] == "POST") {
-    $username = $_POST["username"];
-    $password = $_POST["password"];
-    $email = $_POST["email"];
-    $isadmin = (int) $_POST['isadmin'];
+    $username = (string) ($_POST["username"] ?? "");
+    $password = (string) ($_POST["password"] ?? "");
+    $email = (string) ($_POST["email"] ?? "");
+    $isadmin = (int) ($_POST['isadmin'] ?? 0);
 
     try {
         require_once __DIR__ . "/../../includes/dbh.inc.php";

@@ -18,6 +18,17 @@ if (!isset($_SESSION["user_ip"]) || $_SESSION["user_ip"] !== $_SERVER["REMOTE_AD
     exit;
 }
 
+if ($_SERVER["REQUEST_METHOD"] === "POST") {
+    $csrf_token = $_SERVER["HTTP_X_CSRF_TOKEN"] ?? $_POST["csrf_token"] ?? "";
+
+    if (empty($_SESSION["csrf_token"]) || !is_string($csrf_token) || !hash_equals($_SESSION["csrf_token"], $csrf_token)) {
+        http_response_code(403);
+        header("Content-Type: application/json");
+        echo json_encode(["error" => "Güvenlik doğrulaması başarısız oldu. Sayfayı yenileyip tekrar deneyin."]);
+        exit;
+    }
+}
+
 // Session ID'yi belirlenmiş aralıkla yenile
 if (!isset($_SESSION["last_regeneration"]) || time() - $_SESSION["last_regeneration"] > 600) {
     session_regenerate_id(true);

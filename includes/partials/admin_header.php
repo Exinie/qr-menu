@@ -11,6 +11,7 @@ $tab_class = fn(string $tab): string => $active_tab === $tab ? ' active" aria-cu
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="csrf-token" content="<?= htmlspecialchars($_SESSION["csrf_token"] ?? '', ENT_QUOTES, 'UTF-8') ?>">
     <title>QR Menü - Yönetim Paneli</title>
     <link href="/static/vendor/bootstrap/css/bootstrap.min.css" rel="stylesheet">
     <link href="/static/vendor/fontawesome/css/fontawesome.min.css" rel="stylesheet">

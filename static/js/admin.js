@@ -1,19 +1,29 @@
+function csrfToken() {
+    return document.querySelector('meta[name="csrf-token"]')?.content ?? "";
+}
+
 async function api(url, options = {}) {
-    const response = await fetch(url, options);
-    if (!response.ok) {
-        throw new Error(`HTTP Hatası: ${response.status}`);
+    if ((options.method ?? "GET").toUpperCase() === "POST") {
+        options = { ...options, headers: { ...options.headers, "X-CSRF-Token": csrfToken() } };
     }
 
-    let data;
+    const response = await fetch(url, options);
+
+    let data = null;
     try {
         data = await response.json();
     } catch {
-        throw new Error("Sunucudan geçersiz bir yanıt alındı.");
+        if (response.ok) {
+            throw new Error("Sunucudan geçersiz bir yanıt alındı.");
+        }
     }
 
     if (data && (data.error || data.success === false)) {
         const error = data.error || "Bilinmeyen bir hata oluştu.";
         throw new Error(Array.isArray(error) ? error.join("\n") : error);
+    }
+    if (!response.ok) {
+        throw new Error(`HTTP Hatası: ${response.status}`);
     }
     return data;
 }

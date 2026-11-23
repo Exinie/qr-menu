@@ -7,18 +7,21 @@ header("Content-Type: application/json"); // Çıktının JSON formatında olmas
 
 if ($_SERVER["REQUEST_METHOD"] === "POST") {
     require_once __DIR__ . "/../../../src/config/db.php";
+    require_once __DIR__ . "/../../../src/models/category.php";
 
-    $id = (int) $_POST["id"];
+    $id = (int) ($_POST["id"] ?? 0);
+    $confirm_name = trim((string) ($_POST["confirm_name"] ?? ""));
 
     try {
-        $stmt = $pdo->prepare("DELETE FROM menu_categories WHERE category_id = :id");
-        $stmt->bindValue(":id", $id, PDO::PARAM_INT);
-        $stmt->execute();
+        $category = get_category_by_id($pdo, $id);
 
-        if ($stmt->rowCount() > 0) {
-            echo json_encode(["success" => true]);
-        } else {
+        if (!$category) {
             echo json_encode(["success" => false, "error" => "Kategori bulunamadı veya zaten silinmiş."]);
+        } elseif ($confirm_name !== $category["category_name"]) {
+            echo json_encode(["success" => false, "error" => "Onay için yazılan ad kategori adıyla eşleşmiyor."]);
+        } else {
+            $deleted_items = delete_category_with_items($pdo, $id);
+            echo json_encode(["success" => true, "deleted_items" => $deleted_items]);
         }
     } catch (PDOException $e) {
         echo json_encode(["success" => false, "error" => "Veritabanı hatası: " . $e->getMessage()]);

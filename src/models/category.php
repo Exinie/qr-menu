@@ -62,3 +62,30 @@ function update_category_sort(object $pdo, int $id, int $sort_order) {
 
     return true;
 }
+
+function delete_category_with_items(object $pdo, int $id): int {
+    $pdo->beginTransaction();
+
+    try {
+        $stmt = $pdo->prepare("DELETE FROM menu_items WHERE category_id = :id");
+        $stmt->bindValue(":id", $id, PDO::PARAM_INT);
+        $stmt->execute();
+        $deleted_items = $stmt->rowCount();
+
+        $stmt = $pdo->prepare("DELETE FROM menu_categories WHERE category_id = :id");
+        $stmt->bindValue(":id", $id, PDO::PARAM_INT);
+        $stmt->execute();
+
+        $pdo->commit();
+        return $deleted_items;
+    } catch (PDOException $e) {
+        $pdo->rollBack();
+        throw $e;
+    }
+}
+
+function hide_category(object $pdo, int $id): void {
+    $stmt = $pdo->prepare("UPDATE menu_categories SET category_available = 0 WHERE category_id = :id");
+    $stmt->bindValue(":id", $id, PDO::PARAM_INT);
+    $stmt->execute();
+}

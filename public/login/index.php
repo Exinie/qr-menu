@@ -41,7 +41,7 @@ if (isset($_SESSION["user_id"])) {
                 <div class="mb-3">
                     <label for="inputPassword" class="form-label">Şifre</label>
                     <input type="password" class="form-control" id="inputPassword" name="password"
-                           required autocomplete="off" minlength="6" maxlength="255">
+                           required autocomplete="off" maxlength="255">
                 </div>
                 <button type="submit" class="btn btn-primary w-100">Giriş Yap</button>
             </form>

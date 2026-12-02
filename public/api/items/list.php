@@ -6,7 +6,6 @@ require_once __DIR__ . "/../../../src/config/db.php";
 
 header('Content-Type: application/json');
 
-// category_id parametresi kontrol ediliyor
 if (!isset($_GET['category_id']) || !is_numeric($_GET['category_id'])) {
     echo json_encode(['error' => 'Geçersiz kategori ID']);
     exit;
@@ -23,11 +22,6 @@ try {
     $stmt->execute();
     
     $products = $stmt->fetchAll(PDO::FETCH_ASSOC);
-
-    // XSS koruması için tüm çıktıyı temizliyoruz
-    array_walk_recursive($products, function (&$value) {
-        $value = htmlspecialchars((string) $value, ENT_QUOTES, 'UTF-8');
-    });
 
     echo json_encode($products, JSON_UNESCAPED_UNICODE);
 } catch (PDOException $e) {

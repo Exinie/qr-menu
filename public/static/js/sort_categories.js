@@ -10,7 +10,7 @@
                 container.innerHTML = `<div class="alert alert-warning" role="alert">Henüz kategori bulunmamaktadır.</div>`;
                 return;
             }
-            renderSortableList(container, categories.map(c => ({ id: c.category_id, html: c.category_name })));
+            renderSortableList(container, categories.map(c => ({ id: c.category_id, html: escapeHTML(c.category_name) })));
         })
         .catch(() => {
             container.innerHTML = `<div class="alert alert-danger" role="alert">Kategoriler yüklenirken hata oluştu.</div>`;

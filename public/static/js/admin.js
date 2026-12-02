@@ -1,3 +1,12 @@
+function escapeHTML(value) {
+    return String(value ?? "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#39;");
+}
+
 function csrfToken() {
     return document.querySelector('meta[name="csrf-token"]')?.content ?? "";
 }
@@ -79,15 +88,15 @@ function renderCategoryOptions(select, categories, placeholder = null) {
         return;
     }
 
-    const first = placeholder ? `<option value="" selected>${placeholder}</option>` : "";
+    const first = placeholder ? `<option value="" selected>${escapeHTML(placeholder)}</option>` : "";
     select.innerHTML = first + categories
-        .map(c => `<option value="${c.category_id}">${c.category_name}</option>`)
+        .map(c => `<option value="${escapeHTML(c.category_id)}">${escapeHTML(c.category_name)}</option>`)
         .join("");
 }
 
 function renderSortableList(container, rows) {
     container.innerHTML = `<ul class="list-group sortable-list">` + rows.map(row => `
-        <li class="list-group-item d-flex justify-content-between align-items-center" data-id="${row.id}">
+        <li class="list-group-item d-flex justify-content-between align-items-center" data-id="${escapeHTML(row.id)}">
             ${row.html}
             <div>
                 <button type="button" class="btn btn-sm btn-outline-primary" data-move="up"><i class="fa-solid fa-up-long"></i></button>

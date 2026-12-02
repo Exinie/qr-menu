@@ -19,8 +19,8 @@
             }
 
             categoryContainer.innerHTML = `<div class="list-group">` + categories.map(c => `
-                <button type="button" class="list-group-item list-group-item-action" data-id="${c.category_id}">
-                    ${c.category_name}
+                <button type="button" class="list-group-item list-group-item-action" data-id="${escapeHTML(c.category_id)}">
+                    ${escapeHTML(c.category_name)}
                 </button>`).join("") + `</div>`;
         } catch (error) {
             categoryContainer.innerHTML = `<div class="alert alert-danger" role="alert">Kategoriler yüklenirken hata oluştu.</div>`;
@@ -37,16 +37,15 @@
 
             productContainer.innerHTML = `<div class="list-group">` + products.map(p => `
                 <button type="button" class="list-group-item list-group-item-action"
-                    data-id="${p.item_id}"
-                    data-name="${p.item_name}"
-                    data-description="${p.item_description}"
-                    data-price="${p.item_price}"
-                    data-available="${p.item_available}"
-                    data-category-id="${p.category_id}"
-                    data-image="${p.item_image}"
-                    data-sort-order="${p.sort_order}">
-                    ${p.item_name}
-                    <span style="float:right;">${p.item_price} TL</span>
+                    data-id="${escapeHTML(p.item_id)}"
+                    data-name="${escapeHTML(p.item_name)}"
+                    data-description="${escapeHTML(p.item_description)}"
+                    data-price="${escapeHTML(p.item_price)}"
+                    data-available="${escapeHTML(p.item_available)}"
+                    data-category-id="${escapeHTML(p.category_id)}"
+                    data-image="${escapeHTML(p.item_image)}">
+                    ${escapeHTML(p.item_name)}
+                    <span style="float:right;">${escapeHTML(p.item_price)} TL</span>
                 </button>`).join("") + `</div>`;
         } catch (error) {
             productContainer.innerHTML = `<div class="alert alert-danger" role="alert">Ürünler yüklenirken hata oluştu.</div>`;
@@ -72,8 +71,14 @@
         document.getElementById("edititemPrice").value = d.price;
         document.getElementById("edititemAvailable").value = d.available;
         categorySelect.value = d.categoryId;
-        document.getElementById("editimagePreview").src = d.image;
-        document.getElementById("edititemShortOrder").value = d.sortOrder;
+        const preview = document.getElementById("editimagePreview");
+        if (d.image) {
+            preview.src = d.image;
+            preview.hidden = false;
+        } else {
+            preview.removeAttribute("src");
+            preview.hidden = true;
+        }
 
         clearMessage();
         editCard.style.display = "block";

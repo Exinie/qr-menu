@@ -24,11 +24,11 @@
 
             listContainer.innerHTML = `<div class="list-group">` + categories.map(c => `
                 <button type="button" class="list-group-item list-group-item-action"
-                    data-id="${c.category_id}"
-                    data-name="${c.category_name}"
-                    data-description="${c.category_description}"
-                    data-available="${c.category_available}">
-                    ${c.category_name}
+                    data-id="${escapeHTML(c.category_id)}"
+                    data-name="${escapeHTML(c.category_name)}"
+                    data-description="${escapeHTML(c.category_description)}"
+                    data-available="${escapeHTML(c.category_available)}">
+                    ${escapeHTML(c.category_name)}
                 </button>`).join("") + `</div>`;
         } catch (error) {
             listContainer.innerHTML = `<div class="alert alert-danger" role="alert">Kategoriler yüklenirken hata oluştu.</div>`;

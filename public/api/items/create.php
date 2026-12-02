@@ -16,13 +16,11 @@ if ($_SERVER["REQUEST_METHOD"] !== "POST") {
 }
 
 // Form verilerini al
-$item_id = isset($_POST["itemtId"]) ? intval($_POST["itemtId"]) : 0;
 $name = trim($_POST["itemName"] ?? "");
 $description = trim($_POST["itemDescription"] ?? "");
 $price = $_POST["itemPrice"] ?? "";
 $available = $_POST["itemAvailable"] ?? "";
 $category_id = $_POST["itemCategoryId"] ?? "";
-$sort_order = $_POST["itemShortOrder"] ?? "";
 
 // Hata kontrolü
 $errors = [];
@@ -45,16 +43,15 @@ if (is_too_long($description, 256)) {
     $errors[] = "Açıklama en fazla 256 karakter olabilir.";
 }
 
-/* if (is_available_invalid($available)) {
+if (is_available_invalid($available)) {
     $errors[] = "Menüde olup olmadığı geçerli olmalıdır.";
-} */
+}
 
 if (!empty($errors)) {
     echo json_encode(["error" => $errors]);
     exit;
 }
 
-// Ortam bağımsız dosya ve URL ayarları
 $upload_dir = __DIR__ . '/../../uploads/';
 $upload_url_base = '/uploads/';
 $image_name = uniqid("img_", true) . ".webp";
@@ -79,14 +76,8 @@ if (isset($_FILES["itemImage"]) && $_FILES["itemImage"]["error"] === UPLOAD_ERR_
         exit;
     }
 } else {
-    $image_url = null; // Resim yüklenmediyse null kalır
+    $image_url = null;
 }
-
-
-/* if (!$image_url) {
-    $old_product = get_product_by_id($pdo, $item_id);
-    $image_url = $old_product["item_image"] ?? null;
-} */
 
 $success = add_product(
     $pdo,
@@ -95,12 +86,14 @@ $success = add_product(
     floatval($price),
     intval($available),
     intval($category_id),
-    $image_url,
-    intval($sort_order)
+    $image_url
 );
 
 if ($success) {
     echo json_encode(["success" => "Ürün başarıyla eklendi.", "image_url" => $image_url]);
 } else {
-    echo json_encode(["error" => "Ürün güncellenirken bir hata oluştu."]);
+    if ($image_url !== null && is_file($image_path)) {
+        @unlink($image_path);
+    }
+    echo json_encode(["error" => "Ürün eklenirken bir hata oluştu."]);
 }

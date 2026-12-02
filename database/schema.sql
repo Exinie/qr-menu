@@ -6,7 +6,7 @@ CREATE TABLE `menu_categories` (
   `image_url` varchar(255) DEFAULT NULL,
   `category_description` varchar(256) DEFAULT NULL,
   `category_available` tinyint(1) NOT NULL DEFAULT 1,
-  `sort_order` int(11) NOT NULL DEFAULT 9999,
+  `sort_order` int(11) NOT NULL DEFAULT 0,
   PRIMARY KEY (`category_id`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
@@ -18,7 +18,7 @@ CREATE TABLE `menu_items` (
   `item_available` tinyint(1) NOT NULL DEFAULT 1,
   `category_id` int(11) DEFAULT NULL,
   `item_image` varchar(255) DEFAULT NULL,
-  `sort_order` int(11) NOT NULL DEFAULT 9999,
+  `sort_order` int(11) NOT NULL DEFAULT 0,
   PRIMARY KEY (`item_id`),
   KEY `category_id` (`category_id`),
   CONSTRAINT `menu_items_ibfk_1` FOREIGN KEY (`category_id`) REFERENCES `menu_categories` (`category_id`) ON DELETE SET NULL

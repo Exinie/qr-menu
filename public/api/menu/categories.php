@@ -10,27 +10,21 @@ try {
     
     $categories = $stmt->fetchAll(PDO::FETCH_ASSOC);
 
-    // Cache-Busting için foreach döngüsü
+    // Cache-Busting
     foreach ($categories as &$category) {
         if (!empty($category['image_url'])) {
             
-            // --- DEĞİŞİKLİK BURADA ---
-            // Sunucudaki dosya yolunu, veritabanından gelen değere göre doğru bir şekilde oluşturuyoruz.
-            // Örnek: .../api/../uploads/dosya.webp  ->  .../uploads/dosya.webp yoluna karşılık gelir.
             $imagePathOnServer = __DIR__ . '/../..' . $category['image_url'];
 
             if (file_exists($imagePathOnServer)) {
                 $version = filemtime($imagePathOnServer);
-                // URL'i direkt veritabanından gelen değerle ve versiyonla oluşturuyoruz.
-                // Not: Veritabanı değeri zaten /uploads/ ile başladığı için tekrar eklemiyoruz.
                 $category['image_url'] = $category['image_url'] . '?v=' . $version;
             } else {
-                // Eğer dosya belirtilen yolda bulunamazsa, URL'i null yap.
                 $category['image_url'] = null;
             }
         }
     }
-    unset($category); // Referansı temizle
+    unset($category);
 
     echo json_encode($categories, JSON_UNESCAPED_UNICODE);
 

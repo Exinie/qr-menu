@@ -11,9 +11,6 @@ require __DIR__ . "/../../src/views/admin_header.php";
             <h4>Ürün Ekle</h4>
                 <div id="responseMessage"></div>
                     <form action="../api/items/create.php" method="post" enctype="multipart/form-data" id="addProductForm">
-                    <div class="mb-3">
-                    <input hidden type="text" class="form-control" id="itemtId" name="itemtId">
-                        </div>
                         <div class="mb-3">
                             <label class="form-label">Adı <span class="required">*</span></label>
                             <input type="text" class="form-control" id="itemName" maxlength="64" name="itemName" required>
@@ -35,7 +32,7 @@ require __DIR__ . "/../../src/views/admin_header.php";
                         </div>
                         <div class="mb-3">
                             <label class="form-label">Kategorisi <span class="required">*</span></label>
-                            <select class="form-select" id="categorySelectInput" aria-label="Kategori seçiniz" name="itemCategoryId" require>
+                            <select class="form-select" id="categorySelectInput" aria-label="Kategori seçiniz" name="itemCategoryId" required>
                                 <!--- Categories will be listed here, value=ID and then name of the category --->
                             </select>
                         </div>
@@ -43,10 +40,7 @@ require __DIR__ . "/../../src/views/admin_header.php";
                             <label class="form-label">Görsel</label>
                             <input type="file" class="form-control" id="itemImage" name="itemImage">
                         </div>
-                        <div class="mb-3">
-                            <input hidden type="text" class="form-control" id="itemShortOrder" name="itemShortOrder">
-                        </div>
-                        
+
                         <button type="submit" class="btn btn-primary">Ekle</button>
                     </form>
                     </div>

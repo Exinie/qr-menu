@@ -3,7 +3,7 @@
 declare(strict_types=1);
 require_once __DIR__ . "/../../../src/config/auth.php";
 
-header("Content-Type: application/json"); // Çıktının JSON formatında olmasını zorunlu kılar
+header("Content-Type: application/json");
 
 if ($_SERVER["REQUEST_METHOD"] === "POST") {
     require_once __DIR__ . "/../../../src/config/db.php";
@@ -24,7 +24,8 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
             echo json_encode(["success" => true, "deleted_items" => $deleted_items]);
         }
     } catch (PDOException $e) {
-        echo json_encode(["success" => false, "error" => "Veritabanı hatası: " . $e->getMessage()]);
+        error_log("Database error in categories/delete.php: " . $e->getMessage());
+        echo json_encode(["success" => false, "error" => "Bir hata oluştu, lütfen daha sonra tekrar deneyin."]);
     }
 } else {
     echo json_encode(["success" => false, "error" => "Geçersiz istek."]);

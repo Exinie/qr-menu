@@ -65,9 +65,6 @@ require __DIR__ . "/../../src/views/admin_header.php";
                             Geçerli görseli görüntüle
                             </button>
                             <br><br>
-                        <div class="mb-3">
-                            <input hidden type="text" class="form-control" id="edititemShortOrder" name="edititemShortOrder">
-                        </div>
                         
                         <button type="submit" class="btn btn-primary">Kaydet</button>
                         <button type="button" id="deleteItemButton" class="btn btn-danger">Sil</button>

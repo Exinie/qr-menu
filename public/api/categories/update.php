@@ -5,6 +5,7 @@ declare(strict_types=1);
 require_once __DIR__ . "/../../../src/config/auth.php";
 require_once __DIR__ . "/../../../src/config/db.php";
 require_once __DIR__ . "/../../../src/models/category.php";
+require_once __DIR__ . "/../../../src/upload.php";
 require_once __DIR__ . "/../../../src/validation.php";
 
 header("Content-Type: application/json");
@@ -41,14 +42,14 @@ if (!empty($errors)) {
 
 // --- GÖRSEL YÜKLEME MANTIĞI (ÜRÜNLERDEN KOPYALANDI VE UYARLANDI) ---
 
-// Ortam bağımsız dosya ve URL ayarları
 $upload_dir = __DIR__ . '/../../uploads/';
 $upload_url_base = '/uploads/';
 $image_url = null;
+$uploaded_image_path = null;
 
 // Yeni resim yükleme işlemi
 if (isset($_FILES["editcategoryImage"]) && $_FILES["editcategoryImage"]["error"] === UPLOAD_ERR_OK) {
-    $image_name = uniqid("cat_img_", true) . ".webp"; // Önek değiştirildi
+    $image_name = uniqid("cat_img_", true) . ".webp";
     $image_path = $upload_dir . $image_name;
     $image_url = $upload_url_base . $image_name;
 
@@ -58,6 +59,7 @@ if (isset($_FILES["editcategoryImage"]) && $_FILES["editcategoryImage"]["error"]
     if ($image_temp) {
         if (imagewebp($image_temp, $image_path, 80)) {
             imagedestroy($image_temp);
+            $uploaded_image_path = $image_path;
         } else {
             echo json_encode(["error" => "Resim dosyası kaydedilemedi!"]);
             exit;
@@ -68,9 +70,17 @@ if (isset($_FILES["editcategoryImage"]) && $_FILES["editcategoryImage"]["error"]
     }
 }
 
+$old_category = $category_id > 0 ? get_category_by_id($pdo, $category_id) : false;
+if (!$old_category) {
+    if ($uploaded_image_path !== null && is_file($uploaded_image_path)) {
+        @unlink($uploaded_image_path);
+    }
+    echo json_encode(["error" => "Kategori bulunamadı."]);
+    exit;
+}
+
 // Yeni resim yüklenmediyse eski resmi koruma
-if (!$image_url && $category_id > 0) {
-    $old_category = get_category_by_id($pdo, $category_id);
+if (!$image_url) {
     $image_url = $old_category["image_url"] ?? null;
 }
 
@@ -81,11 +91,17 @@ $success = update_category(
     $name,
     $description,
     intval($available),
-    $image_url // Yeni image_url parametresi eklendi
+    $image_url
 );
 
 if ($success) {
+    if ($uploaded_image_path !== null && ($old_category["image_url"] ?? null) !== $image_url) {
+        delete_uploaded_image($old_category["image_url"] ?? null);
+    }
     echo json_encode(["success" => "Kategori başarıyla güncellendi.", "image_url" => $image_url]);
 } else {
+    if ($uploaded_image_path !== null && is_file($uploaded_image_path)) {
+        @unlink($uploaded_image_path);
+    }
     echo json_encode(["error" => "Kategori güncellenirken bir hata oluştu."]);
 }   

@@ -24,25 +24,40 @@ if (!isset($inputData['categories']) || !is_array($inputData['categories'])) {
 $categories = $inputData['categories'];
 $errors = [];
 
-foreach ($categories as $category) {
-    $category_id = intval($category['category_id']);
-    $sort_order = intval($category['sort_order']);
+try {
+    $pdo->beginTransaction();
 
-    if ($category_id <= 0) {
-        $errors[] = "Geçersiz kategori ID: {$category_id}";
-        continue;
+    foreach ($categories as $category) {
+        if (!is_array($category) || !isset($category['category_id'], $category['sort_order'])) {
+            $errors[] = "Geçersiz kategori sırası verisi.";
+            continue;
+        }
+
+        $category_id = intval($category['category_id']);
+        $sort_order = intval($category['sort_order']);
+
+        if ($category_id <= 0) {
+            $errors[] = "Geçersiz kategori ID: {$category_id}";
+            continue;
+        }
+
+        if (!update_category_sort($pdo, $category_id, $sort_order)) {
+            $errors[] = "Kategori ID {$category_id} güncellenemedi.";
+        }
     }
 
-    $success = update_category_sort($pdo, $category_id, $sort_order);
-
-    if (!$success) {
-        $errors[] = "Kategori ID {$category_id} güncellenemedi.";
+    if (empty($errors)) {
+        $pdo->commit();
+        echo json_encode(["success" => "Kategoriler başarıyla güncellendi."]);
+    } else {
+        $pdo->rollBack();
+        echo json_encode(["error" => implode(", ", $errors)]);
     }
-}
-
-if (empty($errors)) {
-    echo json_encode(["success" => "Kategoriler başarıyla güncellendi."]);
-} else {
-    echo json_encode(["error" => implode(", ", $errors)]);
+} catch (PDOException $e) {
+    if ($pdo->inTransaction()) {
+        $pdo->rollBack();
+    }
+    error_log("Database error in categories/sort.php: " . $e->getMessage());
+    echo json_encode(["error" => "Sıralama kaydedilirken bir hata oluştu."]);
 }
 ?>

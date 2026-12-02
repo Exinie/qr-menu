@@ -1,0 +1,12 @@
+.dropdown-logout-btn:hover{
+    color: red;
+}
+.required{
+    color: red;
+}
+.sortable-list .list-group-item:nth-child(even) {
+    background-color: #f2f4f6;
+}
+.sortable-list .list-group-item:hover {
+    background-color: #e7f1ff;
+}

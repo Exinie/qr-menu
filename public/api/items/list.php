@@ -1,0 +1,32 @@
+<?php
+
+// Yetki kontrolü
+require_once __DIR__ . "/../../../src/config/auth.php";
+require_once __DIR__ . "/../../../src/config/db.php";
+
+header('Content-Type: application/json');
+
+if (!isset($_GET['category_id']) || !is_numeric($_GET['category_id'])) {
+    echo json_encode(['error' => 'Geçersiz kategori ID']);
+    exit;
+}
+
+$category_id = intval($_GET['category_id']);
+
+try {
+    $query = "SELECT item_id, item_name, item_description, item_price, item_available, category_id,  item_image, sort_order
+              FROM menu_items WHERE category_id = :category_id ORDER BY sort_order ASC;";
+
+    $stmt = $pdo->prepare($query);
+    $stmt->bindParam(':category_id', $category_id, PDO::PARAM_INT);
+    $stmt->execute();
+    
+    $products = $stmt->fetchAll(PDO::FETCH_ASSOC);
+
+    echo json_encode($products, JSON_UNESCAPED_UNICODE);
+} catch (PDOException $e) {
+    // Hata detaylarını kullanıcıya göstermeden logluyoruz
+    error_log("Database error: " . $e->getMessage());
+    echo json_encode(['error' => 'Bir hata oluştu, lütfen daha sonra tekrar deneyin.']);
+}
+?>

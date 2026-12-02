@@ -6,6 +6,7 @@ declare(strict_types=1);
 require_once __DIR__ . "/../../../src/config/auth.php";
 require_once __DIR__ . "/../../../src/config/db.php";
 require_once __DIR__ . "/../../../src/models/item.php";
+require_once __DIR__ . "/../../../src/upload.php";
 require_once __DIR__ . "/../../../src/validation.php";
 
 header("Content-Type: application/json");
@@ -52,32 +53,15 @@ if (!empty($errors)) {
     exit;
 }
 
-$upload_dir = __DIR__ . '/../../uploads/';
-$upload_url_base = '/uploads/';
-$image_name = uniqid("img_", true) . ".webp";
-
-$image_path = $upload_dir . $image_name;
-$image_url = $upload_url_base . $image_name;
-
-// Resim yükleme işlemi
-if (isset($_FILES["itemImage"]) && $_FILES["itemImage"]["error"] === UPLOAD_ERR_OK) {
-    $image = $_FILES["itemImage"];
-    $image_temp = imagecreatefromstring(file_get_contents($image["tmp_name"]));
-    
-    if ($image_temp) {
-        if (imagewebp($image_temp, $image_path, 80)) {
-            imagedestroy($image_temp);
-        } else {
-            echo json_encode(["error" => "Resim dosyası kaydedilemedi!"]);
-            exit;
-        }
-    } else {
-        echo json_encode(["error" => "Resim işlenirken hata oluştu."]);
-        exit;
-    }
-} else {
-    $image_url = null;
+$upload_error = null;
+$uploaded = save_uploaded_image($_FILES["itemImage"] ?? null, "img_", $upload_error);
+if ($upload_error !== null) {
+    echo json_encode(["error" => $upload_error]);
+    exit;
 }
+
+$image_url = $uploaded["url"] ?? null;
+$image_path = $uploaded["path"] ?? null;
 
 $success = add_product(
     $pdo,

@@ -59,7 +59,7 @@ require __DIR__ . "/../../src/views/admin_header.php";
                         </div>
                         <div class="mb-3">
                             <label class="form-label">Görsel</label>
-                            <input type="file" class="form-control" id="edititemImage" name="edititemImage">
+                            <input type="file" class="form-control" id="edititemImage" name="edititemImage" accept="image/jpeg,image/png,image/webp,image/gif,image/avif,image/bmp">
                             </div>
                             <button type="button" class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#editimagePreviewModal">
                             Geçerli görseli görüntüle

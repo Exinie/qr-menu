@@ -37,8 +37,19 @@ async function api(url, options = {}) {
     return data;
 }
 
-function postForm(url, form) {
-    return api(url, { method: "POST", body: new FormData(form) });
+async function postForm(url, form) {
+    const submitBtn = form.querySelector('button[type="submit"], input[type="submit"]');
+    if (submitBtn) {
+        submitBtn.disabled = true;
+    }
+
+    try {
+        return await api(url, { method: "POST", body: new FormData(form) });
+    } finally {
+        if (submitBtn) {
+            submitBtn.disabled = false;
+        }
+    }
 }
 
 function postJSON(url, payload) {

@@ -40,35 +40,15 @@ if (!empty($errors)) {
     exit;
 }
 
-// --- GÖRSEL YÜKLEME MANTIĞI (ÜRÜNLERDEN KOPYALANDI VE UYARLANDI) ---
-
-$upload_dir = __DIR__ . '/../../uploads/';
-$upload_url_base = '/uploads/';
-$image_url = null;
-$uploaded_image_path = null;
-
-// Yeni resim yükleme işlemi
-if (isset($_FILES["editcategoryImage"]) && $_FILES["editcategoryImage"]["error"] === UPLOAD_ERR_OK) {
-    $image_name = uniqid("cat_img_", true) . ".webp";
-    $image_path = $upload_dir . $image_name;
-    $image_url = $upload_url_base . $image_name;
-
-    $image = $_FILES["editcategoryImage"];
-    $image_temp = imagecreatefromstring(file_get_contents($image["tmp_name"]));
-    
-    if ($image_temp) {
-        if (imagewebp($image_temp, $image_path, 80)) {
-            imagedestroy($image_temp);
-            $uploaded_image_path = $image_path;
-        } else {
-            echo json_encode(["error" => "Resim dosyası kaydedilemedi!"]);
-            exit;
-        }
-    } else {
-        echo json_encode(["error" => "Resim işlenirken hata oluştu."]);
-        exit;
-    }
+$upload_error = null;
+$uploaded = save_uploaded_image($_FILES["editcategoryImage"] ?? null, "cat_img_", $upload_error);
+if ($upload_error !== null) {
+    echo json_encode(["error" => $upload_error]);
+    exit;
 }
+
+$image_url = $uploaded["url"] ?? null;
+$uploaded_image_path = $uploaded["path"] ?? null;
 
 $old_category = $category_id > 0 ? get_category_by_id($pdo, $category_id) : false;
 if (!$old_category) {

@@ -53,33 +53,15 @@ if (!empty($errors)) {
     exit;
 }
 
-$upload_dir = __DIR__ . '/../../uploads/';
-$upload_url_base = '/uploads/';
-$image_url = null;
-$uploaded_image_path = null;
-
-// Resim yükleme işlemi
-if (isset($_FILES["edititemImage"]) && $_FILES["edititemImage"]["error"] === UPLOAD_ERR_OK) {
-    $image_name = uniqid("img_", true) . ".webp";
-    $image_path = $upload_dir . $image_name;
-    $image_url = $upload_url_base . $image_name;
-
-    $image = $_FILES["edititemImage"];
-    $image_temp = imagecreatefromstring(file_get_contents($image["tmp_name"]));
-    
-    if ($image_temp) {
-        if (imagewebp($image_temp, $image_path, 80)) {
-            imagedestroy($image_temp);
-            $uploaded_image_path = $image_path;
-        } else {
-            echo json_encode(["error" => "Resim dosyası kaydedilemedi!"]);
-            exit;
-        }
-    } else {
-        echo json_encode(["error" => "Resim işlenirken hata oluştu."]);
-        exit;
-    }
+$upload_error = null;
+$uploaded = save_uploaded_image($_FILES["edititemImage"] ?? null, "img_", $upload_error);
+if ($upload_error !== null) {
+    echo json_encode(["error" => $upload_error]);
+    exit;
 }
+
+$image_url = $uploaded["url"] ?? null;
+$uploaded_image_path = $uploaded["path"] ?? null;
 
 // Eski resmi koruma
 $old_product = get_product_by_id($pdo, $item_id);

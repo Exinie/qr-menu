@@ -38,7 +38,7 @@ require __DIR__ . "/../../src/views/admin_header.php";
                         </div>
                         <div class="mb-3">
                             <label class="form-label">Görsel</label>
-                            <input type="file" class="form-control" id="itemImage" name="itemImage">
+                            <input type="file" class="form-control" id="itemImage" name="itemImage" accept="image/jpeg,image/png,image/webp,image/gif,image/avif,image/bmp">
                         </div>
 
                         <button type="submit" class="btn btn-primary">Ekle</button>

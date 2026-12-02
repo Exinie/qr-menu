@@ -23,7 +23,7 @@ function check_cuser_errors() {
         echo "<br>";
 
         foreach ($_SESSION["errors_cuser"] as $error) {
-            echo "<span style='color: red;'>" . $error . "</span>&nbsp;&nbsp;";
+            echo "<span style='color: red;'>" . htmlspecialchars($error, ENT_QUOTES, 'UTF-8') . "</span>&nbsp;&nbsp;";
         }
 
         unset($_SESSION["errors_cuser"]);
@@ -36,7 +36,7 @@ function check_cuser_errors() {
 function check_euser_errors() {
     if (isset($_SESSION["errors_euser"])) {
         foreach ($_SESSION["errors_euser"] as $error) {
-            echo "<span style='color: red;'>" . $error . "</span>&nbsp;&nbsp;";
+            echo "<span style='color: red;'>" . htmlspecialchars($error, ENT_QUOTES, 'UTF-8') . "</span>&nbsp;&nbsp;";
         }
 
         unset($_SESSION["errors_euser"]);

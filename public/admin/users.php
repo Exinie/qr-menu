@@ -34,11 +34,12 @@ require __DIR__ . "/../../src/views/admin_header.php";
                     
                         <div class="mb-3">
                             <label for="inputUsername" class="form-label">Kullanıcı adı</label>
-                            <input type="text" class="form-control" id="inputUsername" maxlength="25" aria-describedby="usernameHelp" name="username">
+                            <input type="text" class="form-control" id="inputUsername" maxlength="25" pattern="^[a-zA-Z0-9_]+$" required aria-describedby="usernameHelp" name="username">
+                            <div class="form-text">Yalnızca harf, rakam ve alt çizgi (_) kullanabilirsiniz.</div>
                         </div>
                         <div class="mb-3">
                             <label for="inputPassword" class="form-label">Şifre</label>
-                            <input type="password" class="form-control" id="inputPassword" name="password">
+                            <input type="password" class="form-control" id="inputPassword" minlength="6" maxlength="72" required name="password">
                         </div>
                         <div class="mb-3">
                             <label for="inputEmail" class="form-label">E-posta</label>
@@ -48,7 +49,7 @@ require __DIR__ . "/../../src/views/admin_header.php";
                         <label for="inputIsAdmin" class="form-label">Yetkisi</label>
                             <select class="form-control" id="inputIsAdmin" name="isadmin">
                                 <option value="0">Personel</option>
-                                <option value="1">Yönetici</o:ption>
+                                <option value="1">Yönetici</option>
                             </select>
                         </div>
                 </div>
@@ -75,7 +76,7 @@ require __DIR__ . "/../../src/views/admin_header.php";
                 <input type="hidden" name="id" id="modalUserId">
                 <div class="mb-3">
                     <label for="modalUsername" class="form-label">Kullanıcı Adı</label>
-                    <input type="text" class="form-control" id="modalUsername" maxlength="25" name="username">
+                    <input type="text" class="form-control" id="modalUsername" maxlength="25" required name="username">
                 </div>
                 <div class="mb-3">
                     <label for="modalEmail" class="form-label">Email</label>
@@ -83,7 +84,7 @@ require __DIR__ . "/../../src/views/admin_header.php";
                 </div>
                 <div class="mb-3">
                     <label for="modalPassword" class="form-label">Şifre</label>
-                    <input type="password" class="form-control" id="modalPassword" name="password">
+                    <input type="password" class="form-control" id="modalPassword" minlength="6" maxlength="72" name="password">
                     <div class="form-text">Değiştirmek istemiyorsanız boş bırakın!</div>
                 </div>
                 <div class="mb-3">

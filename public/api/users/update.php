@@ -18,9 +18,19 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
 
         // ERROR HANDLERS
         $errors = []; // Errors will be collected here.
+        $existing_user = get_user_by_id($pdo, $id);
 
+        if (!$existing_user) {
+            $errors["user_not_found"] = "Kullanıcı bulunamadı.";
+        }
         if (is_username_empty($username)) {
             $errors["empty_input"] = "Tüm alanları doldurunuz";
+        }
+        if ($existing_user && $username !== '' && $username !== $existing_user["username"] && is_username_invalid($username)) {
+            $errors["invalid_username"] = "Kullanıcı adı yalnızca harf, rakam ve alt çizgi (_) içerebilir.";
+        }
+        if ($password !== '' && is_password_invalid($password)) {
+            $errors["invalid_password"] = "Şifre en az 6 karakter, en fazla 72 bayt olabilir.";
         }
         
         if (is_username_taken($pdo, $username, $id)) {
@@ -57,7 +67,10 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
         
         die();
     } catch (PDOException $e) {
-        die("Query failed: " . $e->getMessage());
+        error_log("Database error in users/update.php: " . $e->getMessage());
+        $_SESSION["errors_euser"] = ["db_error" => "Kullanıcı güncellenirken bir hata oluştu."];
+        header("Location: /admin/users.php");
+        die();
     }
 
 } else {

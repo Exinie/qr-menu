@@ -26,6 +26,14 @@ function is_username_empty(string $username): bool {
     return empty($username);
 }
 
+function is_username_invalid(string $username): bool {
+    return $username === '' || !preg_match('/^[a-zA-Z0-9_]+$/', $username);
+}
+
+function is_password_invalid(string $password): bool {
+    return mb_strlen($password) < 6 || strlen($password) > 72;
+}
+
 function is_isadmin_incorrect($isadmin): bool {
     return !in_array($isadmin, [0, 1, "0", "1"], true);
 }

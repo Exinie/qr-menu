@@ -25,6 +25,12 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
         /*if (is_email_invalid($email)) {
             $errors["invalid_email"] = "Geçersiz bir e-posta adresi girdiniz.";
         }*/
+        if ($username !== '' && is_username_invalid($username)) {
+            $errors["invalid_username"] = "Kullanıcı adı yalnızca harf, rakam ve alt çizgi (_) içerebilir.";
+        }
+        if ($password !== '' && is_password_invalid($password)) {
+            $errors["invalid_password"] = "Şifre en az 6 karakter, en fazla 72 bayt olabilir.";
+        }
         if (is_username_taken($pdo, $username)) {
             $errors["taken_username"] = "Kullanıcı adı zaten mevcut.";
         }
@@ -57,7 +63,10 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
 
 
     } catch (PDOException $e) {
-        die("Query failed: " . $e->getMessage());
+        error_log("Database error in users/create.php: " . $e->getMessage());
+        $_SESSION["errors_cuser"] = ["db_error" => "Kullanıcı eklenirken bir hata oluştu."];
+        header("Location: /admin/users.php");
+        die();
     }
 
 } else {

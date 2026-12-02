@@ -10,19 +10,23 @@ function get_user(PDO $pdo, string $username): ?array {
         $stmt->execute();
 
         $result = $stmt->fetch(PDO::FETCH_ASSOC);
-
-        // XSS saldırılarını önlemek için veriyi temizle
-        if ($result) {
-            foreach ($result as $key => $value) {
-                if (is_string($value)) {
-                    $result[$key] = htmlspecialchars($value, ENT_QUOTES, 'UTF-8');
-                }
-            }
-        }
-
         return $result ?: null;
     } catch (PDOException $e) {
         error_log("Database error in get_user(): " . $e->getMessage());
+        return null;
+    }
+}
+
+function get_user_by_id(PDO $pdo, int $id): ?array {
+    try {
+        $stmt = $pdo->prepare("SELECT id, username, email, isadmin FROM users WHERE id = :id");
+        $stmt->bindValue(":id", $id, PDO::PARAM_INT);
+        $stmt->execute();
+
+        $result = $stmt->fetch(PDO::FETCH_ASSOC);
+        return $result ?: null;
+    } catch (PDOException $e) {
+        error_log("Database error in get_user_by_id(): " . $e->getMessage());
         return null;
     }
 }
@@ -67,7 +71,7 @@ function create_user(object $pdo, string $username, string $password, string $em
     $query = "INSERT INTO users (username, password, email, isadmin) VALUES (:username, :password, :email, :isadmin)";
     $stmt = $pdo->prepare($query);
 
-    $hashedPassword = password_hash($password, PASSWORD_BCRYPT, ['cost' => 12]);
+    $hashedPassword = password_hash($password, PASSWORD_DEFAULT);
 
     $stmt->bindValue(":username", $username, PDO::PARAM_STR);
     $stmt->bindValue(":password", $hashedPassword, PDO::PARAM_STR);
@@ -78,7 +82,7 @@ function create_user(object $pdo, string $username, string $password, string $em
 
 function update_user(object $pdo, int $id, string $username, ?string $password, string $email, int $isadmin) {
     if ($password) {
-        $hashedPassword = password_hash($password, PASSWORD_BCRYPT, ['cost' => 14]);
+        $hashedPassword = password_hash($password, PASSWORD_DEFAULT);
 
         $query = "UPDATE users SET username = :username, password = :password, email = :email, isadmin = :isadmin WHERE id = :id";
         $stmt = $pdo->prepare($query);

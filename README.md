@@ -8,6 +8,13 @@ Bir kafe için geliştirdim, 2 yıl kadar canlıda kullanıldı ve kullanılmaya
 - SPA yapısında mobil uyumlu menü
 - Ürün, kategori ve kullanıcı yönetimi
 
+## Ekran Görüntüleri
+
+<p align="center">
+  <img src="docs/screenshots/menu.webp" alt="QR Menü" width="415">
+  <img src="docs/screenshots/admin.webp" alt="Yönetim Paneli" width="415">
+</p>
+
 ## Teknolojiler
 Vanilla PHP 8.4, MariaDB / MySQL, Bootstrap 5, vanilla JS.
 

@@ -4,6 +4,9 @@ require_once __DIR__ . "/../config/auth.php";
 require_once __DIR__ . "/helpers.php";
 
 $active_tab = $active_tab ?? '';
+$show_tabs = $show_tabs ?? true;
+$page_title = $page_title ?? 'QR Menü - Yönetim Paneli';
+$brand_href = ($_SESSION["isadmin"] ?? 0) === 1 ? '/admin/' : '/orders/';
 $tab_class = fn(string $tab): string => $active_tab === $tab ? ' active" aria-current="page' : '';
 ?>
 <!DOCTYPE html>
@@ -12,7 +15,7 @@ $tab_class = fn(string $tab): string => $active_tab === $tab ? ' active" aria-cu
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="csrf-token" content="<?= htmlspecialchars($_SESSION["csrf_token"] ?? '', ENT_QUOTES, 'UTF-8') ?>">
-    <title>QR Menü - Yönetim Paneli</title>
+    <title><?= htmlspecialchars($page_title, ENT_QUOTES, 'UTF-8') ?></title>
     <link href="/static/vendor/bootstrap/css/bootstrap.min.css" rel="stylesheet">
     <link href="/static/vendor/fontawesome/css/fontawesome.min.css" rel="stylesheet">
     <link href="/static/vendor/fontawesome/css/solid.min.css" rel="stylesheet">
@@ -26,7 +29,7 @@ $tab_class = fn(string $tab): string => $active_tab === $tab ? ' active" aria-cu
 <body style="background-color: #e9ecef">
     <nav class="navbar navbar-expand-lg navbar-dark bg-dark">
         <div class="container-fluid">
-            <a class="navbar-brand" href="/admin/">&nbsp;QR Menü&nbsp; - &nbsp;Yönetim Paneli</a>
+            <a class="navbar-brand" href="<?= $brand_href ?>">&nbsp;<?= htmlspecialchars($page_title, ENT_QUOTES, 'UTF-8') ?></a>
             <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarText" aria-controls="navbarText" aria-expanded="false" aria-label="Toggle navigation">
                 <span class="navbar-toggler-icon"></span>
             </button>
@@ -38,7 +41,12 @@ $tab_class = fn(string $tab): string => $active_tab === $tab ? ' active" aria-cu
                         <i class="fa-solid fa-user"></i>
                     </a>
                     <ul class="dropdown-menu dropdown-menu-end">
-                        <li><a class="dropdown-item dropdown-logout-btn" href="/api/auth/logout.php"><i class="fa-solid fa-right-from-bracket"></i> &nbsp;Oturumu Kapat</a></li>
+                        <li>
+                            <form action="/api/auth/logout.php" method="post" class="m-0">
+                                <input type="hidden" name="csrf_token" value="<?= htmlspecialchars($_SESSION["csrf_token"] ?? '', ENT_QUOTES, 'UTF-8') ?>">
+                                <button type="submit" class="dropdown-item dropdown-logout-btn"><i class="fa-solid fa-right-from-bracket"></i> &nbsp;Oturumu Kapat</button>
+                            </form>
+                        </li>
                     </ul>
                 </li>
             </div>
@@ -47,6 +55,7 @@ $tab_class = fn(string $tab): string => $active_tab === $tab ? ' active" aria-cu
     <br>
 
     <div class="container">
+<?php if ($show_tabs): ?>
         <ul class="nav nav-underline">
             <li class="nav-item">
                 <a class="nav-link<?= $tab_class('home') ?>" href="/admin/">Ana Sayfa</a>
@@ -72,3 +81,4 @@ $tab_class = fn(string $tab): string => $active_tab === $tab ? ' active" aria-cu
             </li>
         </ul>
         <br>
+<?php endif; ?>

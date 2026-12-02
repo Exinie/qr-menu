@@ -13,7 +13,12 @@ if ($_SERVER["REQUEST_METHOD"] !== "POST") {
 }
 
 // CSRF TOKEN KONTROLÜ
-if (!isset($_POST["csrf_token"]) || !hash_equals($_SESSION["csrf_token"], $_POST["csrf_token"])) {
+if (
+    empty($_SESSION["csrf_token"]) ||
+    !isset($_POST["csrf_token"]) ||
+    !is_string($_POST["csrf_token"]) ||
+    !hash_equals($_SESSION["csrf_token"], $_POST["csrf_token"])
+) {
     http_response_code(403);
     header("Refresh: 3; URL=/login");
     readfile(__DIR__ . "/../../errors/csrf.html");
@@ -30,7 +35,7 @@ $ip_address = $_SERVER["REMOTE_ADDR"];
 
 purge_old_login_attempts($pdo);
 
-if (is_login_blocked($pdo, $ip_address)) {
+if (is_login_blocked($pdo, $ip_address, $username)) {
     $_SESSION["errors_login"] = ["login_error" => "Çok fazla başarısız giriş denemesi. Lütfen " . LOGIN_WINDOW_MINUTES . " dakika sonra tekrar deneyin."];
     header("Location: /login");
     exit();
@@ -48,22 +53,26 @@ if (empty($username) || empty($password)) {
 
 // Eğer hata varsa, oturuma kaydet ve geri yönlendir
 if ($errors) {
-    record_failed_login($pdo, $ip_address, $username);
+    if ($username !== '') {
+        record_failed_login($pdo, $ip_address, $username);
+    }
     $_SESSION["errors_login"] = $errors;
     header("Location: /login");
     exit();
 }
 
 // Giriş başarılı, brute-force sayaçlarını sıfırla
-clear_login_attempts($pdo, $ip_address);
+clear_login_attempts($pdo, $ip_address, $username);
 
 // Session Fixation saldırısını önleme
 session_regenerate_id(true);
 
 // Kullanıcı bilgilerini oturuma kaydet
 $_SESSION["user_id"] = (int) $result["id"];
-$_SESSION["user_name"] = htmlspecialchars($result["username"], ENT_QUOTES, 'UTF-8');
+$_SESSION["user_name"] = $result["username"];
 $_SESSION["isadmin"] = (int) $result["isadmin"];
+$_SESSION["user_ip"] = $ip_address;
+$_SESSION["user_agent"] = $_SERVER["HTTP_USER_AGENT"] ?? "";
 $_SESSION["last_regeneration"] = time();
 
 // CSRF token güncelle (Güvenlik için yeni bir CSRF token oluştur)
